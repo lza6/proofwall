@@ -18,10 +18,10 @@
 | A-04 | 性能预算：JS < 170KB gz；LCP < 2.5s；CLS < 0.1 | 完成 | `PERF.md`、`evidence/perf.txt`（JS 91.7 KB gz · LCP 0.27–0.39 s · CLS 0.0000–0.0004） |
 | A-05 | 压测（本地 preview，20 并发 × 5s）：errors=0、p95 ≤ 100 ms | 完成（3 轮：0 errors；p95 18.97 / 37.92 / 20.48 ms；QPS 1846 / 1054 / 1732） | `evidence/load.json` |
 | A-06 | INP 实测（Event Timing 最长交互） | 完成（72–96 ms，两轮） | `evidence/inp.json` |
-| A-07 | 独立审查 Approve（≤3 轮） | 进行中：R1 Request Changes → 修 → R2 Request Changes → 修 → R3 待复验 | `evidence/REVIEW.md` |
-| A-08 | 推送 main + Pages 线上可访问 | 待执行 | `evidence/online.txt` |
-| A-09 | tag `v1.0.0` + release | 待执行 | 发行版 URL |
-| A-10 | 文档同步 + 结构化汇总报告 | 待执行 | `REPORT.md`、`CHANGELOG.md` |
+| A-07 | 独立审查 Approve（≤3 轮） | R1 RC → 修 → R2 RC → 修 → R3 无 Critical（仅文档数字）→ 修 → R4 待复验 | `evidence/REVIEW.md` |
+| A-08 | 推送 main + Pages 线上可访问 | 完成（https://lza6.github.io/proofwall/ · pages run 52740214326 success · verify-online 11/11 · 线上 verify-ui 43/43） | `evidence/online.txt`、`evidence/online-ui/verify-ui.json` |
+| A-09 | tag `v1.0.0` + release | 完成 | https://github.com/lza6/proofwall/releases/tag/v1.0.0 |
+| A-10 | 文档同步 + 结构化汇总报告 | 完成 | `REPORT.md`、`CHANGELOG.md` |
 
 ## 任务表
 
@@ -32,9 +32,9 @@
 | T2 | 审查发现修复 + 复验 | T1 | 完成（R1 全部 + R2 全部） | `evidence/REVIEW.md` |
 | T3 | 压测（本地 preview 20 并发 × 5s） | T0 | 完成（3 轮全过） | `evidence/load.json` |
 | T4 | INP 实测 | T0 | 完成（72–96 ms） | `evidence/inp.json` |
-| T5 | 建仓 + push main + Pages | T2 | 待执行 | `evidence/online.txt` |
-| T6 | tag v1.0.0 + release | T5 | 待执行 | `evidence/release.txt` |
-| T7 | 文档同步 + 汇总报告 | T1–T6 | 待执行 | `REPORT.md` |
+| T5 | 建仓 + push main + Pages | T2 | 完成（lza6/proofwall → Pages） | `evidence/online.txt` |
+| T6 | tag v1.0.0 + release | T5 | 完成 | release URL（见 A-09） |
+| T7 | 文档同步 + 汇总报告 | T1–T6 | 完成 | `REPORT.md` |
 | T8 | 四层沉淀（ICM / memoir / skill / KB） | T7 | 待执行 | — |
 
 ## 技能检查记录

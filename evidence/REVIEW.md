@@ -50,6 +50,15 @@ FAIL-only 的 failing 名 = 断言 id 与标题重复（名=id 时不再填，fa
 - `possible != null ? \` of ${possible}\` : ''`。
 - 上述四条 suggestion 全部落地；新增 3 条 verify-ui 断言 → **43/43**。
 
-## Round 3 — 待复验
+## Round 3 — Request Changes（无 Critical，仅文档）
 
-（见下一节，由同一 reviewer 子代理复核 R2 修复。）
+审 R2 修复后。R2 的 2 条 Required + 4 条建议全部核实关闭（`failing` 空恰为 55 条 FAIL-only 且全有 `failLine`；`planted N` 不再悬空；形状校验含 kinds/covers；排序末尾 4 位 —；43/43）。**无 Critical**。剩 4 条文档数字（非阻塞级）：
+README / policy / A11Y / CHANGELOG 仍写「40 项 / 40/40」；policy/CHANGELOG 的 LCP 写 0.27–0.38（应 0.39）；CHANGELOG 列了尚不存在的 REPORT.md；REVIEW.md 的 R3 节未回填。
+
+### R3 修复
+- 9 处字符串：40 项→43 项、40/40→43/43、0.27–0.38→0.27–0.39、A11Y 数据断言 6→7。
+- 生成 `REPORT.md`；写回本文件 R3 节。
+
+## Round 4 — 待复验
+
+（由同一 reviewer 子代理确认 R3 的 4 条文档修复合闭合；无代码变更。）
