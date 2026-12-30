@@ -1,0 +1,63 @@
+{
+  "url": "https://lza6.github.io/proofwall/",
+  "at": "2026-12-30T11:15:13.554Z",
+  "total": 11,
+  "failed": 0,
+  "results": [
+    {
+      "name": "GET / → 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "HTML 含 证明墙",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "HTML 含 PROOF WALL",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "发现 assets 引用（js + css）",
+      "pass": true,
+      "detail": "[\"./assets/index-CVmcqyuX.js\",\"./assets/index-In0VAmCe.css\"]"
+    },
+    {
+      "name": "GET ./assets/index-CVmcqyuX.js → 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "GET ./assets/index-In0VAmCe.css → 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "GET favicon.svg → 200",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "GET data/ledger.json → 200",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ledger.json 可解析",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "线上 totals 114/110/4 · 1446/3223=44.9% · 1434/2863=50.1%",
+      "pass": true,
+      "detail": "{\"r\":114,\"h\":110,\"w\":4,\"c\":44.9,\"i\":50.1}"
+    },
+    {
+      "name": "线上 ledger 行数 114",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

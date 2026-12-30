@@ -1,0 +1,11 @@
+PASS  GET / → 200 — status=200
+PASS  HTML 含 证明墙
+PASS  HTML 含 PROOF WALL
+PASS  发现 assets 引用（js + css） — ["./assets/index-CVmcqyuX.js","./assets/index-In0VAmCe.css"]
+PASS  GET ./assets/index-CVmcqyuX.js → 200 — status=200
+PASS  GET ./assets/index-In0VAmCe.css → 200 — status=200
+PASS  GET favicon.svg → 200
+PASS  GET data/ledger.json → 200
+PASS  ledger.json 可解析
+PASS  线上 totals 114/110/4 · 1446/3223=44.9% · 1434/2863=50.1% — {"r":114,"h":110,"w":4,"c":44.9,"i":50.1}
+PASS  线上 ledger 行数 114

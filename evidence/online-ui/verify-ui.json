@@ -1,0 +1,223 @@
+{
+  "url": "https://lza6.github.io/proofwall/",
+  "at": "2026-12-30T11:17:29.269Z",
+  "total": 43,
+  "failed": 0,
+  "results": [
+    {
+      "name": "data: totals 114/110/4 · red 110 · mutation 110",
+      "pass": true,
+      "detail": "{\"rows\":114,\"holds\":110,\"waived\":4,\"red\":110,\"mr\":110}"
+    },
+    {
+      "name": "data: 杀死率 1446/3223 = 44.9% · 独立 1434/2863 = 50.1%",
+      "pass": true,
+      "detail": "{\"k\":1446,\"r\":3223,\"c\":44.9,\"ik\":1434,\"ir\":2863,\"ic\":50.1}"
+    },
+    {
+      "name": "data: reportCount 111 · togetherCount 12",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "data: 带超时注记的三行 pct 由 N/M 算（98.2 / 95.5 / 48.8）",
+      "pass": true,
+      "detail": "{\"a\":98.2,\"b\":95.5,\"c\":48.8}"
+    },
+    {
+      "name": "data: planted / killed 无 null",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "data: 110 条 red 全有 FAIL 行（failLine）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "data: failing 空 = 55 条 FAIL-only（名=id 已剔除），全部有 failLine 兜底",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: 114 行渲染",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: h1 = 证明墙",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: 无障碍名称 — 首行按钮含 id",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Tab 第一站 = skip link",
+      "pass": true,
+      "detail": "跳到主内容"
+    },
+    {
+      "name": "行 15+ animation-delay = 0s",
+      "pass": true,
+      "detail": "0s"
+    },
+    {
+      "name": "axe: 0 violations (desktop)",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "搜索 finish 有命中且少于 114",
+      "pass": true,
+      "detail": "rows=10"
+    },
+    {
+      "name": "空态出现",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "空态主行动 → 回到 114 行",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "waived 筛选 → 4 行",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "全部 → 114 行",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "rate-asc: 首行有值、末行 = —（waived 排末）",
+      "pass": true,
+      "detail": "3.3% … —"
+    },
+    {
+      "name": "rate-asc: 末 4 位全是 —（4 条 waived 都在末位）",
+      "pass": true,
+      "detail": "[\"—\",\"—\",\"—\",\"—\"]"
+    },
+    {
+      "name": "rate-desc: 首行有值、末行 = —（waived 排末）",
+      "pass": true,
+      "detail": "100% … —"
+    },
+    {
+      "name": "rate-desc: 末 4 位全是 —（4 条 waived 都在末位）",
+      "pass": true,
+      "detail": "[\"—\",\"—\",\"—\",\"—\"]"
+    },
+    {
+      "name": "详情抽屉打开",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "抽屉里有 证明链",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe: 0 violations (desktop + drawer)",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "复制命令 → 已复制",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "剪贴板内容 = 复核命令开头",
+      "pass": true,
+      "detail": "X100_FAST=1 node --t"
+    },
+    {
+      "name": "Esc 关闭抽屉",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Esc 后焦点回触发按钮",
+      "pass": true,
+      "detail": "{\"popup\":\"dialog\",\"cls\":\"proof-row row-anim\"}"
+    },
+    {
+      "name": "关闭按钮关闭抽屉",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "键盘 Enter 打开详情",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: 无 console error",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375px: 无横向滚动",
+      "pass": true,
+      "detail": "{\"sw\":375,\"cw\":375,\"bw\":375}"
+    },
+    {
+      "name": "axe: 0 violations (mobile 375)",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "375px: 抽屉不超屏宽",
+      "pass": true,
+      "detail": "w=375"
+    },
+    {
+      "name": "loading: 骨架屏出现",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "loading → ready 回来 114 行",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "error: 报错面板出现",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe: 0 violations (error state)",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "重试 → 恢复 114 行",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "真实失败：Error 态出现",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "真实失败后重试 → 重新请求并恢复",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced-motion: 行直接可见（无动画）",
+      "pass": true,
+      "detail": "{\"opacity\":\"1\",\"anim\":\"none\",\"transform\":\"none\"}"
+    }
+  ]
+}
