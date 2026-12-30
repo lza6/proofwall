@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-30T09:58:19.785Z",
+  "base": "http://localhost:4173",
+  "concurrency": 20,
+  "seconds": 5,
+  "paths": [
+    "/",
+    "/data/ledger.json",
+    "/assets/index-BGSsYe3P.js",
+    "/assets/index-Dt4GpC5M.css"
+  ],
+  "total": 8658,
+  "errors": 0,
+  "lastError": "",
+  "qps": 1732,
+  "p50": 10.54,
+  "p95": 20.48,
+  "p99": 29.56,
+  "max": 52.89
+}

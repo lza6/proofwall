@@ -1,0 +1,4835 @@
+{
+ "source": "100x-engineer-skill / verify",
+ "commit": "da77a36",
+ "generatedAt": "2026-12-30T09:35:25.109Z",
+ "totals": {
+  "rows": 114,
+  "holds": 110,
+  "waived": 4,
+  "red": 110,
+  "mutationReports": 110,
+  "killed": 1446,
+  "ran": 3223,
+  "catchRate": 44.9,
+  "independentKilled": 1434,
+  "independentRan": 2863,
+  "independentRate": 50.1,
+  "reportCount": 111,
+  "togetherCount": 12
+ },
+ "kinds": [
+  {
+   "key": "precondition",
+   "count": 18
+  },
+  {
+   "key": "state",
+   "count": 3
+  },
+  {
+   "key": "transition",
+   "count": 3
+  },
+  {
+   "key": "postcondition",
+   "count": 23
+  },
+  {
+   "key": "invariant",
+   "count": 61
+  },
+  {
+   "key": "liveness",
+   "count": 2
+  },
+  {
+   "key": "waived",
+   "count": 4
+  }
+ ],
+ "rows": [
+  {
+   "id": "msg-precondition",
+   "kind": "precondition",
+   "property": "100x finish refuses a run with no moment, a verdict outside the three words, fewer than two steps, a title that is a sentence or a run command that runs 100x, so the final message is never built from one",
+   "covers": [
+    "lib/finish.mjs"
+   ],
+   "coversHash": "b7fb3ffc93d8152d",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"finish refuses (a missing moment|a verdict outside the three words|too few try-first steps|a title that is a sentence|a run command that runs 100x)\" test/finish.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/msg-precondition.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T03:14:32Z",
+   "commit": "3842333",
+   "ranHash": "b7fb3ffc93d8152d",
+   "red": {
+    "file": "verify/red/msg-precondition.txt",
+    "defect": "lib/finish.mjs:290 word: 'utf8' becomes 'ship'",
+    "digest": "bb40e52f35353043",
+    "exit": "1",
+    "failLine": "FAIL  msg-precondition. a planted defect made the check fail at lib/finish.mjs:290: word: 'utf8' becomes 'ship' (exit 1)",
+    "failing": [
+     "finish refuses a missing moment",
+     "finish refuses a verdict outside the three words",
+     "finish refuses too few try-first steps",
+     "finish refuses a title that is a sentence",
+     "finish refuses a run command that runs 100x"
+    ]
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 29,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 731,
+    "seed": "1",
+    "scoreKilled": 1,
+    "scoreRan": 30,
+    "pct": 3.3,
+    "togetherWith": null,
+    "files": [
+     "lib/finish.mjs"
+    ]
+   }
+  },
+  {
+   "id": "msg-state",
+   "kind": "state",
+   "property": "Every mix of verdict, judge, review, rounds, reasons, checks, screen sizes, asks, work, next asks, steps and url that the model lists is a run the final message can be built from, with no crash, no undefined and no NaN",
+   "covers": [
+    "lib/report.mjs",
+    "verify/final-message.check.mjs"
+   ],
+   "coversHash": "9a68fe4e112b9801",
+   "command": "node verify/final-message.check.mjs",
+   "level": "exhaustive",
+   "redPath": "verify/red/msg-state.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T14:08:35Z",
+   "commit": "4929e8d",
+   "ranHash": "9a68fe4e112b9801",
+   "red": {
+    "file": "verify/red/msg-state.txt",
+    "defect": "lib/report.mjs:35 condition: !review?.rounds becomes true",
+    "digest": "8e33d30c56249f43",
+    "exit": "1",
+    "failLine": "FAIL  msg-state. a planted defect made the check fail at lib/report.mjs:35: condition: !review?.rounds becomes true (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 29,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 241,
+    "seed": "1",
+    "scoreKilled": 1,
+    "scoreRan": 30,
+    "pct": 3.3,
+    "togetherWith": null,
+    "files": [
+     "lib/report.mjs"
+    ]
+   }
+  },
+  {
+   "id": "msg-transition",
+   "kind": "transition",
+   "property": "When one piece of a run changes, the message built from the new run shows the change, and is built from the new run and not from the old one",
+   "covers": [
+    "lib/report.mjs",
+    "verify/final-message.check.mjs"
+   ],
+   "coversHash": "9a68fe4e112b9801",
+   "command": "node verify/final-message.check.mjs",
+   "level": "exhaustive",
+   "redPath": "verify/red/msg-transition.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T14:08:43Z",
+   "commit": "4929e8d",
+   "ranHash": "9a68fe4e112b9801",
+   "red": {
+    "file": "verify/red/msg-transition.txt",
+    "defect": "lib/report.mjs:35 condition: !review?.rounds becomes true",
+    "digest": "e32cc7c4006ba1b5",
+    "exit": "1",
+    "failLine": "FAIL  msg-transition. a planted defect made the check fail at lib/report.mjs:35: condition: !review?.rounds becomes true (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 29,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 241,
+    "seed": "1",
+    "scoreKilled": 1,
+    "scoreRan": 30,
+    "pct": 3.3,
+    "togetherWith": "msg-state",
+    "files": []
+   }
+  },
+  {
+   "id": "msg-postcondition",
+   "kind": "postcondition",
+   "property": "After one piece of a run changes, every line of the message that is not about that piece reads exactly as it did",
+   "covers": [
+    "lib/report.mjs",
+    "verify/final-message.check.mjs"
+   ],
+   "coversHash": "9a68fe4e112b9801",
+   "command": "node verify/final-message.check.mjs",
+   "level": "exhaustive",
+   "redPath": "verify/red/msg-postcondition.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T14:08:52Z",
+   "commit": "4929e8d",
+   "ranHash": "9a68fe4e112b9801",
+   "red": {
+    "file": "verify/red/msg-postcondition.txt",
+    "defect": "lib/report.mjs:35 condition: !review?.rounds becomes true",
+    "digest": "6dde1fa15fd083b7",
+    "exit": "1",
+    "failLine": "FAIL  msg-postcondition. a planted defect made the check fail at lib/report.mjs:35: condition: !review?.rounds becomes true (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 29,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 241,
+    "seed": "1",
+    "scoreKilled": 1,
+    "scoreRan": 30,
+    "pct": 3.3,
+    "togetherWith": "msg-state",
+    "files": []
+   }
+  },
+  {
+   "id": "msg-invariants",
+   "kind": "invariant",
+   "property": "In every mix the verdict is alone on line 1 and the reason is line 2, the pitch is left to the report, every label appears once when its data exists and not otherwise, steps and reasons take one line each, the blocks come in order with one blank line between them, no fact is lost, no line ends in a space and the same run gives the same message",
+   "covers": [
+    "lib/report.mjs",
+    "verify/final-message.check.mjs"
+   ],
+   "coversHash": "9a68fe4e112b9801",
+   "command": "node verify/final-message.check.mjs",
+   "level": "exhaustive",
+   "redPath": "verify/red/msg-invariants.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T14:09:04Z",
+   "commit": "4929e8d",
+   "ranHash": "9a68fe4e112b9801",
+   "red": {
+    "file": "verify/red/msg-invariants.txt",
+    "defect": "lib/report.mjs:35 condition: !review?.rounds becomes true",
+    "digest": "cb00b43c484dc9eb",
+    "exit": "1",
+    "failLine": "FAIL  msg-invariants. a planted defect made the check fail at lib/report.mjs:35: condition: !review?.rounds becomes true (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 29,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 241,
+    "seed": "1",
+    "scoreKilled": 1,
+    "scoreRan": 30,
+    "pct": 3.3,
+    "togetherWith": "msg-state",
+    "files": []
+   }
+  },
+  {
+   "id": "msg-liveness",
+   "kind": "liveness",
+   "property": "From every state of the model there is a next change or the state is a named stop, so the search ends having seen every mix (no deadlock). No fairness is assumed",
+   "covers": [
+    "lib/report.mjs",
+    "verify/final-message.check.mjs"
+   ],
+   "coversHash": "9a68fe4e112b9801",
+   "command": "node verify/final-message.check.mjs",
+   "level": "exhaustive",
+   "redPath": "verify/red/msg-liveness.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T14:09:12Z",
+   "commit": "4929e8d",
+   "ranHash": "9a68fe4e112b9801",
+   "red": {
+    "file": "verify/red/msg-liveness.txt",
+    "defect": "lib/report.mjs:35 condition: !review?.rounds becomes true",
+    "digest": "a5b36e99a75209d0",
+    "exit": "1",
+    "failLine": "FAIL  msg-liveness. a planted defect made the check fail at lib/report.mjs:35: condition: !review?.rounds becomes true (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 29,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 241,
+    "seed": "1",
+    "scoreKilled": 1,
+    "scoreRan": 30,
+    "pct": 3.3,
+    "togetherWith": "msg-state",
+    "files": []
+   }
+  },
+  {
+   "id": "msg-whitespace",
+   "kind": "invariant",
+   "property": "A line break or a run of spaces inside a value adds no line to the message and changes no word of it",
+   "covers": [
+    "lib/report.mjs",
+    "verify/final-message.check.mjs"
+   ],
+   "coversHash": "9a68fe4e112b9801",
+   "command": "node verify/final-message.check.mjs",
+   "level": "exhaustive",
+   "redPath": "verify/red/msg-whitespace.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T14:09:20Z",
+   "commit": "4929e8d",
+   "ranHash": "9a68fe4e112b9801",
+   "red": {
+    "file": "verify/red/msg-whitespace.txt",
+    "defect": "lib/report.mjs:35 condition: !review?.rounds becomes true",
+    "digest": "fd9dcd2bc40564d0",
+    "exit": "1",
+    "failLine": "FAIL  msg-whitespace. a planted defect made the check fail at lib/report.mjs:35: condition: !review?.rounds becomes true (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 29,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 241,
+    "seed": "1",
+    "scoreKilled": 1,
+    "scoreRan": 30,
+    "pct": 3.3,
+    "togetherWith": "msg-state",
+    "files": []
+   }
+  },
+  {
+   "id": "msg-no-mutation",
+   "kind": "invariant",
+   "property": "Building the message leaves the run it was given exactly as it was",
+   "covers": [
+    "lib/report.mjs",
+    "verify/final-message.check.mjs"
+   ],
+   "coversHash": "9a68fe4e112b9801",
+   "command": "node verify/final-message.check.mjs",
+   "level": "exhaustive",
+   "redPath": "verify/red/msg-no-mutation.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T14:09:28Z",
+   "commit": "4929e8d",
+   "ranHash": "9a68fe4e112b9801",
+   "red": {
+    "file": "verify/red/msg-no-mutation.txt",
+    "defect": "lib/report.mjs:35 condition: !review?.rounds becomes true",
+    "digest": "40e66813c5df18b5",
+    "exit": "1",
+    "failLine": "FAIL  msg-no-mutation. a planted defect made the check fail at lib/report.mjs:35: condition: !review?.rounds becomes true (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 29,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 241,
+    "seed": "1",
+    "scoreKilled": 1,
+    "scoreRan": 30,
+    "pct": 3.3,
+    "togetherWith": "msg-state",
+    "files": []
+   }
+  },
+  {
+   "id": "msg-key-order",
+   "kind": "invariant",
+   "property": "The same run with its keys in another order gives the same message",
+   "covers": [
+    "lib/report.mjs",
+    "verify/final-message.check.mjs"
+   ],
+   "coversHash": "9a68fe4e112b9801",
+   "command": "node verify/final-message.check.mjs",
+   "level": "exhaustive",
+   "redPath": "verify/red/msg-key-order.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T14:09:36Z",
+   "commit": "4929e8d",
+   "ranHash": "9a68fe4e112b9801",
+   "red": {
+    "file": "verify/red/msg-key-order.txt",
+    "defect": "lib/report.mjs:35 condition: !review?.rounds becomes true",
+    "digest": "2abfbdd68fd5b52d",
+    "exit": "1",
+    "failLine": "FAIL  msg-key-order. a planted defect made the check fail at lib/report.mjs:35: condition: !review?.rounds becomes true (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 29,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 241,
+    "seed": "1",
+    "scoreKilled": 1,
+    "scoreRan": 30,
+    "pct": 3.3,
+    "togetherWith": "msg-state",
+    "files": []
+   }
+  },
+  {
+   "id": "msg-no-memory",
+   "kind": "invariant",
+   "property": "A message built after another run's message shows only its own run: nothing is left behind between calls",
+   "covers": [
+    "lib/report.mjs",
+    "verify/final-message.check.mjs"
+   ],
+   "coversHash": "9a68fe4e112b9801",
+   "command": "node verify/final-message.check.mjs",
+   "level": "exhaustive",
+   "redPath": "verify/red/msg-no-memory.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T14:09:44Z",
+   "commit": "4929e8d",
+   "ranHash": "9a68fe4e112b9801",
+   "red": {
+    "file": "verify/red/msg-no-memory.txt",
+    "defect": "lib/report.mjs:35 condition: !review?.rounds becomes true",
+    "digest": "9b8efc4df53d617b",
+    "exit": "1",
+    "failLine": "FAIL  msg-no-memory. a planted defect made the check fail at lib/report.mjs:35: condition: !review?.rounds becomes true (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 29,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 241,
+    "seed": "1",
+    "scoreKilled": 1,
+    "scoreRan": 30,
+    "pct": 3.3,
+    "togetherWith": "msg-state",
+    "files": []
+   }
+  },
+  {
+   "id": "msg-bounds",
+   "kind": "invariant",
+   "property": "A list of next asks or of reasons longer than three shows three and says how many more are in the report, and a list of three or fewer says nothing about more",
+   "covers": [
+    "lib/report.mjs",
+    "verify/final-message.check.mjs"
+   ],
+   "coversHash": "9a68fe4e112b9801",
+   "command": "node verify/final-message.check.mjs",
+   "level": "exhaustive",
+   "redPath": "verify/red/msg-bounds.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T14:09:52Z",
+   "commit": "4929e8d",
+   "ranHash": "9a68fe4e112b9801",
+   "red": {
+    "file": "verify/red/msg-bounds.txt",
+    "defect": "lib/report.mjs:35 condition: !review?.rounds becomes true",
+    "digest": "d2e883d396542e71",
+    "exit": "1",
+    "failLine": "FAIL  msg-bounds. a planted defect made the check fail at lib/report.mjs:35: condition: !review?.rounds becomes true (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 29,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 241,
+    "seed": "1",
+    "scoreKilled": 1,
+    "scoreRan": 30,
+    "pct": 3.3,
+    "togetherWith": "msg-state",
+    "files": []
+   }
+  },
+  {
+   "id": "msg-control-chars",
+   "kind": "invariant",
+   "property": "A control code in a value (a clear screen code, a bell, a null byte) never reaches the message, and the words around it stay",
+   "covers": [
+    "lib/report.mjs",
+    "verify/final-message.check.mjs"
+   ],
+   "coversHash": "9a68fe4e112b9801",
+   "command": "node verify/final-message.check.mjs",
+   "level": "exhaustive",
+   "redPath": "verify/red/msg-control-chars.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T14:10:00Z",
+   "commit": "4929e8d",
+   "ranHash": "9a68fe4e112b9801",
+   "red": {
+    "file": "verify/red/msg-control-chars.txt",
+    "defect": "lib/report.mjs:35 condition: !review?.rounds becomes true",
+    "digest": "6075bf893a18e28b",
+    "exit": "1",
+    "failLine": "FAIL  msg-control-chars. a planted defect made the check fail at lib/report.mjs:35: condition: !review?.rounds becomes true (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 29,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 241,
+    "seed": "1",
+    "scoreKilled": 1,
+    "scoreRan": 30,
+    "pct": 3.3,
+    "togetherWith": "msg-state",
+    "files": []
+   }
+  },
+  {
+   "id": "msg-numbered-steps",
+   "kind": "invariant",
+   "property": "A blank step beside real ones takes no number, and the steps count up one by one with no gap",
+   "covers": [
+    "lib/report.mjs",
+    "verify/final-message.check.mjs"
+   ],
+   "coversHash": "9a68fe4e112b9801",
+   "command": "node verify/final-message.check.mjs",
+   "level": "exhaustive",
+   "redPath": "verify/red/msg-numbered-steps.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T14:10:08Z",
+   "commit": "4929e8d",
+   "ranHash": "9a68fe4e112b9801",
+   "red": {
+    "file": "verify/red/msg-numbered-steps.txt",
+    "defect": "lib/report.mjs:35 condition: !review?.rounds becomes true",
+    "digest": "396dd6c1f3a6b127",
+    "exit": "1",
+    "failLine": "FAIL  msg-numbered-steps. a planted defect made the check fail at lib/report.mjs:35: condition: !review?.rounds becomes true (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 29,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 241,
+    "seed": "1",
+    "scoreKilled": 1,
+    "scoreRan": 30,
+    "pct": 3.3,
+    "togetherWith": "msg-state",
+    "files": []
+   }
+  },
+  {
+   "id": "msg-locale",
+   "kind": "invariant",
+   "property": "The message is byte for byte the same under another language and another time zone",
+   "covers": [
+    "lib/report.mjs",
+    "test/voice.test.mjs"
+   ],
+   "coversHash": "3786edeb60acd46d",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"another language\" test/voice.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/msg-locale.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T03:18:31Z",
+   "commit": "3842333",
+   "ranHash": "3786edeb60acd46d",
+   "red": {
+    "file": "verify/red/msg-locale.txt",
+    "defect": "lib/report.mjs:181 edit: the header now carries a locale-formatted date",
+    "digest": "6204b4de88cc1de6",
+    "exit": "1",
+    "failLine": "FAIL  msg-locale. a planted defect made the check fail at lib/report.mjs:181: edit: the header now carries a locale-formatted date (exit 1)",
+    "failing": [
+     "the final message reads the same in another language and another time zone"
+    ]
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 1,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 1,
+    "scoreRan": 1,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "lib/report.mjs"
+    ]
+   }
+  },
+  {
+   "id": "msg-size",
+   "kind": "invariant",
+   "property": "A message never runs past 30 lines, which is what a run with four steps, two checks, three reasons and every other line full adds up to",
+   "covers": [
+    "lib/report.mjs",
+    "verify/final-message.check.mjs"
+   ],
+   "coversHash": "9a68fe4e112b9801",
+   "command": "node verify/final-message.check.mjs",
+   "level": "exhaustive",
+   "redPath": "verify/red/msg-size.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T14:10:17Z",
+   "commit": "4929e8d",
+   "ranHash": "9a68fe4e112b9801",
+   "red": {
+    "file": "verify/red/msg-size.txt",
+    "defect": "lib/report.mjs:35 condition: !review?.rounds becomes true",
+    "digest": "1e9dc39b00bf3047",
+    "exit": "1",
+    "failLine": "FAIL  msg-size. a planted defect made the check fail at lib/report.mjs:35: condition: !review?.rounds becomes true (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 29,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 241,
+    "seed": "1",
+    "scoreKilled": 1,
+    "scoreRan": 30,
+    "pct": 3.3,
+    "togetherWith": "msg-state",
+    "files": []
+   }
+  },
+  {
+   "id": "msg-step-cap",
+   "kind": "precondition",
+   "property": "100x finish refuses a run with more than four try-first steps, so the list in the message cannot grow past what the owner reads on one screen",
+   "covers": [
+    "lib/finish.mjs",
+    "test/finish.test.mjs"
+   ],
+   "coversHash": "f8aad6d324ab7731",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"finish refuses too many try-first steps\" test/finish.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/msg-step-cap.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T03:18:54Z",
+   "commit": "3842333",
+   "ranHash": "f8aad6d324ab7731",
+   "red": {
+    "file": "verify/red/msg-step-cap.txt",
+    "defect": "lib/finish.mjs:290 word: 'utf8' becomes 'ship'",
+    "digest": "3d73d2a3a5387f9d",
+    "exit": "1",
+    "failLine": "FAIL  msg-step-cap. a planted defect made the check fail at lib/finish.mjs:290: word: 'utf8' becomes 'ship' (exit 1)",
+    "failing": [
+     "finish refuses too many try-first steps"
+    ]
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 29,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 731,
+    "seed": "1",
+    "scoreKilled": 1,
+    "scoreRan": 30,
+    "pct": 3.3,
+    "togetherWith": null,
+    "files": [
+     "lib/finish.mjs"
+    ]
+   }
+  },
+  {
+   "id": "msg-copies",
+   "kind": "invariant",
+   "property": "The message in the README, the English archive docs/i18n/README.en.md and docs/pipeline.md is exactly what the code prints for the sample run",
+   "covers": [
+    "scripts/readme-message.mjs",
+    "scripts/readme-sample.mjs"
+   ],
+   "coversHash": "e751958c0feb0c9a",
+   "command": "node scripts/readme-message.mjs --check",
+   "level": "sampled",
+   "redPath": "verify/red/msg-copies.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T06:46:03Z",
+   "commit": "2009bb8",
+   "ranHash": "e751958c0feb0c9a",
+   "red": {
+    "file": "verify/red/msg-copies.txt",
+    "defect": "scripts/readme-message.mjs:18 word: 'docs' becomes 'utf8'",
+    "digest": "de04c394ead13401",
+    "exit": "1",
+    "failLine": "FAIL  msg-copies. a planted defect made the check fail at scripts/readme-message.mjs:18: word: 'docs' becomes 'utf8' (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 21,
+    "survived": 9,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 121,
+    "seed": "1",
+    "scoreKilled": 21,
+    "scoreRan": 30,
+    "pct": 70,
+    "togetherWith": null,
+    "files": [
+     "scripts/readme-message.mjs",
+     "scripts/readme-sample.mjs"
+    ]
+   }
+  },
+  {
+   "id": "msg-picture",
+   "kind": "invariant",
+   "property": "The picture of the final message in the README says exactly what the code prints for the sample run",
+   "covers": [
+    "scripts/readme-diagrams.mjs",
+    "scripts/readme-sample.mjs"
+   ],
+   "coversHash": "0bafb199dd18bbc3",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"the picture of the final message says exactly\" test/readme.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/msg-picture.txt",
+   "status": "holds",
+   "checkedAt": "2026-11-29T17:48:03Z",
+   "commit": "f013ff7",
+   "ranHash": "0bafb199dd18bbc3",
+   "red": {
+    "file": "verify/red/msg-picture.txt",
+    "defect": "scripts/readme-sample.mjs:7 word: 'ship' becomes 'Ledgerline'",
+    "digest": "7764b18f478bbf6a",
+    "exit": "1",
+    "failLine": "FAIL  msg-picture. a planted defect made the check fail at scripts/readme-sample.mjs:7: word: 'ship' becomes 'Ledgerline' (exit 1)",
+    "failing": [
+     "the picture of the final message says exactly what the code prints"
+    ]
+   },
+   "mutation": {
+    "killed": 3,
+    "survived": 27,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 838,
+    "seed": "1",
+    "scoreKilled": 3,
+    "scoreRan": 30,
+    "pct": 10,
+    "togetherWith": null,
+    "files": [
+     "scripts/readme-diagrams.mjs",
+     "scripts/readme-sample.mjs"
+    ]
+   }
+  },
+  {
+   "id": "svg-opens",
+   "kind": "invariant",
+   "property": "Whatever the prolog holds (a byte-order mark, white space, an XML declaration, comments, processing instructions, a doctype with an entity subset), in UTF-8 or in UTF-16 with a byte-order mark, a .svg file whose first element is named svg, with or without a prefix, opens in the asset check",
+   "covers": [
+    "skills/100x/assets/asset-check.mjs",
+    "verify/svg-root.check.mjs"
+   ],
+   "coversHash": "51ab748ce44c3819",
+   "command": "node verify/svg-root.check.mjs opens",
+   "level": "exhaustive",
+   "redPath": "verify/red/svg-opens.txt",
+   "status": "holds",
+   "checkedAt": "2026-11-29T22:33:36Z",
+   "commit": "da6bb31",
+   "ranHash": "51ab748ce44c3819",
+   "red": {
+    "file": "verify/red/svg-opens.txt",
+    "defect": "skills/100x/assets/asset-check.mjs:59 condition: quote becomes true",
+    "digest": "e510d7e6a4f00f9a",
+    "exit": "1",
+    "failLine": "FAIL  svg-opens. a planted defect made the check fail at skills/100x/assets/asset-check.mjs:59: condition: quote becomes true (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 9,
+    "survived": 21,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 558,
+    "seed": "1",
+    "scoreKilled": 9,
+    "scoreRan": 30,
+    "pct": 30,
+    "togetherWith": null,
+    "files": [
+     "skills/100x/assets/asset-check.mjs"
+    ]
+   }
+  },
+  {
+   "id": "svg-refuses",
+   "kind": "precondition",
+   "property": "A .svg file whose first element is not named svg does not open, even when the tag is named inside it, around it, in a comment, in prose or as the start of a longer name",
+   "covers": [
+    "skills/100x/assets/asset-check.mjs",
+    "verify/svg-root.check.mjs"
+   ],
+   "coversHash": "51ab748ce44c3819",
+   "command": "node verify/svg-root.check.mjs refuses",
+   "level": "exhaustive",
+   "redPath": "verify/red/svg-refuses.txt",
+   "status": "holds",
+   "checkedAt": "2026-11-29T22:33:50Z",
+   "commit": "da6bb31",
+   "ranHash": "51ab748ce44c3819",
+   "red": {
+    "file": "verify/red/svg-refuses.txt",
+    "defect": "skills/100x/assets/asset-check.mjs:60 condition: char === quote becomes true",
+    "digest": "af768fa8c07e4aae",
+    "exit": "1",
+    "failLine": "FAIL  svg-refuses. a planted defect made the check fail at skills/100x/assets/asset-check.mjs:60: condition: char === quote becomes true (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 4,
+    "survived": 26,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 558,
+    "seed": "1",
+    "scoreKilled": 4,
+    "scoreRan": 30,
+    "pct": 13.3,
+    "togetherWith": null,
+    "files": [
+     "skills/100x/assets/asset-check.mjs"
+    ]
+   }
+  },
+  {
+   "id": "svg-hostile",
+   "kind": "invariant",
+   "property": "The SVG check answers a 200 KB unterminated doctype, comment, bracket, quote or processing instruction in 10 seconds with a verdict and never crashes",
+   "covers": [
+    "skills/100x/assets/asset-check.mjs",
+    "verify/svg-root.check.mjs"
+   ],
+   "coversHash": "51ab748ce44c3819",
+   "command": "node verify/svg-root.check.mjs hostile",
+   "level": "sampled",
+   "redPath": "verify/red/svg-hostile.txt",
+   "status": "holds",
+   "checkedAt": "2026-11-29T22:34:04Z",
+   "commit": "da6bb31",
+   "ranHash": "51ab748ce44c3819",
+   "red": {
+    "file": "verify/red/svg-hostile.txt",
+    "defect": "skills/100x/assets/asset-check.mjs:93 condition: !open becomes false",
+    "digest": "a9026db58fbe52a9",
+    "exit": "1",
+    "failLine": "FAIL  svg-hostile. a planted defect made the check fail at skills/100x/assets/asset-check.mjs:93: condition: !open becomes false (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 2,
+    "survived": 28,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 558,
+    "seed": "1",
+    "scoreKilled": 2,
+    "scoreRan": 30,
+    "pct": 6.7,
+    "togetherWith": null,
+    "files": [
+     "skills/100x/assets/asset-check.mjs"
+    ]
+   }
+  },
+  {
+   "id": "watchdog-gate",
+   "kind": "precondition",
+   "property": "A watchdog may be made only while watchdog.mode is schedule and a clock is running and ends within 7 days, or no clock is damaged and a night is open and ends within 7 days. It is refused with the way out for none, a stopped clock, a passed clock, one or a night more than 7 days away, a damaged clock, an ended night and mode off",
+   "covers": [
+    "lib/watchdog.mjs",
+    "lib/clock.mjs",
+    "lib/night.mjs",
+    "verify/watchdog-gate.check.mjs"
+   ],
+   "coversHash": "127ce91de4f0fe11",
+   "command": "node verify/watchdog-gate.check.mjs gate",
+   "level": "exhaustive",
+   "redPath": "verify/red/watchdog-gate.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T03:48:42Z",
+   "commit": "3842333",
+   "ranHash": "127ce91de4f0fe11",
+   "red": {
+    "file": "verify/red/watchdog-gate.txt",
+    "defect": "lib/clock.mjs:106 arithmetic: - becomes +",
+    "digest": "87fb69fe1479c1ce",
+    "exit": "1",
+    "failLine": "FAIL  watchdog-gate. a planted defect made the check fail at lib/clock.mjs:106: arithmetic: - becomes + (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 7,
+    "survived": 23,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 997,
+    "seed": "1",
+    "scoreKilled": 7,
+    "scoreRan": 30,
+    "pct": 23.3,
+    "togetherWith": null,
+    "files": [
+     "lib/clock.mjs",
+     "lib/night.mjs",
+     "lib/watchdog.mjs"
+    ]
+   }
+  },
+  {
+   "id": "watchdog-record",
+   "kind": "postcondition",
+   "property": "After the watchdog command's requireEnd and record, an allowed state holds watchdog.json with the task id, the interval, the end and who set it, and a refused state holds no file",
+   "covers": [
+    "lib/watchdog.mjs",
+    "lib/clock.mjs",
+    "lib/night.mjs",
+    "verify/watchdog-gate.check.mjs"
+   ],
+   "coversHash": "127ce91de4f0fe11",
+   "command": "node verify/watchdog-gate.check.mjs record",
+   "level": "exhaustive",
+   "redPath": "verify/red/watchdog-record.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T03:48:55Z",
+   "commit": "3842333",
+   "ranHash": "127ce91de4f0fe11",
+   "red": {
+    "file": "verify/red/watchdog-record.txt",
+    "defect": "lib/clock.mjs:106 arithmetic: - becomes +",
+    "digest": "461d07622976204a",
+    "exit": "1",
+    "failLine": "FAIL  watchdog-record. a planted defect made the check fail at lib/clock.mjs:106: arithmetic: - becomes + (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 7,
+    "survived": 23,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 997,
+    "seed": "1",
+    "scoreKilled": 7,
+    "scoreRan": 30,
+    "pct": 23.3,
+    "togetherWith": null,
+    "files": [
+     "lib/clock.mjs",
+     "lib/night.mjs",
+     "lib/watchdog.mjs"
+    ]
+   }
+  },
+  {
+   "id": "watchdog-tick",
+   "kind": "invariant",
+   "property": "In every state the tick names the end and who set it, tells the thread to delete the task after the end, and says it gives no new permission. A tick with no end says so and asks only for a delete",
+   "covers": [
+    "lib/watchdog.mjs",
+    "lib/clock.mjs",
+    "lib/night.mjs",
+    "verify/watchdog-gate.check.mjs"
+   ],
+   "coversHash": "127ce91de4f0fe11",
+   "command": "node verify/watchdog-gate.check.mjs tick",
+   "level": "exhaustive",
+   "redPath": "verify/red/watchdog-tick.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T03:49:10Z",
+   "commit": "3842333",
+   "ranHash": "127ce91de4f0fe11",
+   "red": {
+    "file": "verify/red/watchdog-tick.txt",
+    "defect": "lib/clock.mjs:106 arithmetic: - becomes +",
+    "digest": "b364aaeb16ca2710",
+    "exit": "1",
+    "failLine": "FAIL  watchdog-tick. a planted defect made the check fail at lib/clock.mjs:106: arithmetic: - becomes + (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 4,
+    "survived": 26,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 997,
+    "seed": "1",
+    "scoreKilled": 4,
+    "scoreRan": 30,
+    "pct": 13.3,
+    "togetherWith": null,
+    "files": [
+     "lib/clock.mjs",
+     "lib/night.mjs",
+     "lib/watchdog.mjs"
+    ]
+   }
+  },
+  {
+   "id": "trust-fence",
+   "kind": "invariant",
+   "property": "Text inside a quoted block of a brief cannot close the block it sits in: the end line carries a token that is a hash of the text inside, so the token of one block is not the token of another",
+   "covers": [
+    "lib/trust.mjs",
+    "test/trust.test.mjs"
+   ],
+   "coversHash": "7c270e761029e7d5",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"the fence token changes with the text|the review brief puts its own rule first\" test/trust.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/trust-fence.txt",
+   "status": "holds",
+   "checkedAt": "2026-11-29T22:15:43Z",
+   "commit": "5d5a18a",
+   "ranHash": "7c270e761029e7d5",
+   "red": {
+    "file": "verify/red/trust-fence.txt",
+    "defect": "lib/trust.mjs:20 word: 'sha256' becomes 'hex'",
+    "digest": "148ee2019cb5e458",
+    "exit": "1",
+    "failLine": "FAIL  trust-fence. a planted defect made the check fail at lib/trust.mjs:20: word: 'sha256' becomes 'hex' (exit 1)",
+    "failing": [
+     "the review brief puts its own rule first and keeps every line of project text inside a block it cannot close",
+     "the fence token changes with the text, so one block cannot stand in for another"
+    ]
+   },
+   "mutation": {
+    "killed": 4,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 4,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 4,
+    "scoreRan": 4,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "lib/trust.mjs"
+    ]
+   }
+  },
+  {
+   "id": "brief-boundary",
+   "kind": "invariant",
+   "property": "Every brief and task 100x writes for a judge or a night child says who gives orders before it points at any project text, and each piece of project text sits inside a quoted block",
+   "covers": [
+    "lib/review.mjs",
+    "lib/night.mjs",
+    "lib/trust.mjs",
+    "test/trust.test.mjs"
+   ],
+   "coversHash": "2c77afd21e6703ae",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"the review brief puts its own rule first|a round after the first|the judge tasks and the night child task\" test/trust.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/brief-boundary.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T03:19:03Z",
+   "commit": "3842333",
+   "ranHash": "2c77afd21e6703ae",
+   "red": {
+    "file": "verify/red/brief-boundary.txt",
+    "defect": "lib/review.mjs:124 condition: !fs.existsSync(where) becomes true",
+    "digest": "751bce6cd5fbcf38",
+    "exit": "1",
+    "failLine": "FAIL  brief-boundary. a planted defect made the check fail at lib/review.mjs:124: condition: !fs.existsSync(where) becomes true (exit 1)",
+    "failing": [
+     "a round after the first quotes the builder's answers in a block too"
+    ]
+   },
+   "mutation": {
+    "killed": 2,
+    "survived": 28,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 1171,
+    "seed": "1",
+    "scoreKilled": 2,
+    "scoreRan": 30,
+    "pct": 6.7,
+    "togetherWith": null,
+    "files": [
+     "lib/night.mjs",
+     "lib/review.mjs",
+     "lib/trust.mjs"
+    ]
+   }
+  },
+  {
+   "id": "watchdog-refusal",
+   "kind": "precondition",
+   "property": "100x watchdog prompt and record exit 1, say why and leave no record when no clock is running and no night is open, when the clock passed, was stopped early, ends more than 7 days away or cannot be read, when the night ended, and when watchdog.mode is off, and record refuses a second task while one is recorded",
+   "covers": [
+    "lib/commands/watchdog.mjs",
+    "lib/watchdog.mjs",
+    "test/watchdog.test.mjs"
+   ],
+   "coversHash": "e75098aaa572ced9",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"no clock and no night|a clock that has passed|a clock file that cannot be read|a night that has not ended|watchdog.mode off|with a running clock|stopped early gives no end|more than 7 days away|second task is refused\" test/watchdog.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/watchdog-refusal.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T03:19:25Z",
+   "commit": "3842333",
+   "ranHash": "e75098aaa572ced9",
+   "red": {
+    "file": "verify/red/watchdog-refusal.txt",
+    "defect": "lib/commands/watchdog.mjs:22 word: 'watchdog' becomes 'record'",
+    "digest": "9ae2c076e1f399c4",
+    "exit": "1",
+    "failLine": "FAIL  watchdog-refusal. a planted defect made the check fail at lib/commands/watchdog.mjs:22: word: 'watchdog' becomes 'record' (exit 1)",
+    "failing": [
+     "watchdog.mode off is the owner saying no, and prompt and record both refuse even with a clock",
+     "with a running clock the tick names its end and the record keeps it",
+     "no clock and no night: prompt and record refuse, say why, and leave no record behind",
+     "a clock that has passed gives no end: a task made now would outlive the run",
+     "a fill clock the owner stopped early gives no end, because nothing more is left for a scheduled task to revive",
+     "a clock file that cannot be read gives no end, and the message is the clock's own"
+    ]
+   },
+   "mutation": {
+    "killed": 22,
+    "survived": 8,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 166,
+    "seed": "1",
+    "scoreKilled": 22,
+    "scoreRan": 30,
+    "pct": 73.3,
+    "togetherWith": null,
+    "files": [
+     "lib/commands/watchdog.mjs",
+     "lib/watchdog.mjs"
+    ]
+   }
+  },
+  {
+   "id": "release-pin",
+   "kind": "precondition",
+   "property": "scripts/release-pin.mjs exits 1 unless the built release file is named for a version, the install page names that version, and the page holds the SHA-256 of the built file",
+   "covers": [
+    "scripts/release-pin.mjs",
+    "test/workflows.test.mjs"
+   ],
+   "coversHash": "f4b714141f67257a",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"the pin check passes the file|the command exits 1 on a difference\" test/workflows.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/release-pin.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-29T05:18:31Z",
+   "commit": "4ba2f71",
+   "ranHash": "f4b714141f67257a",
+   "red": {
+    "file": "verify/red/release-pin.txt",
+    "defect": "scripts/release-pin.mjs:26 word: 'sha256' becomes 'docs'",
+    "digest": "7837c543d15014da",
+    "exit": "1",
+    "failLine": "FAIL  release-pin. a planted defect made the check fail at scripts/release-pin.mjs:26: word: 'sha256' becomes 'docs' (exit 1)",
+    "failing": [
+     "the pin check passes the file the install page names and refuses every other one",
+     "the command exits 1 on a difference, and --report prints the checksum to pin and exits 0"
+    ]
+   },
+   "mutation": {
+    "killed": 15,
+    "survived": 15,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 94,
+    "seed": "1",
+    "scoreKilled": 15,
+    "scoreRan": 30,
+    "pct": 50,
+    "togetherWith": null,
+    "files": [
+     "scripts/release-pin.mjs"
+    ]
+   }
+  },
+  {
+   "id": "waived-lib-status-mjs",
+   "kind": "waived",
+   "property": "Prints the run's existing state as lines of text. The line this branch changed, the watchdog line, is pinned by 'record and clear round trip' in test/watchdog.test.mjs, and there is no rule beyond what that test reads",
+   "covers": [
+    "lib/status.mjs"
+   ],
+   "coversHash": "42bc7d4258170f40",
+   "command": "",
+   "level": "",
+   "redPath": "",
+   "status": "waived",
+   "checkedAt": "2026-11-29T17:03:39Z",
+   "commit": "d469086",
+   "ranHash": "",
+   "red": null,
+   "mutation": null
+  },
+  {
+   "id": "svg-reads-only",
+   "kind": "invariant",
+   "property": "Running the asset check over a folder of SVG files, in UTF-8 and in UTF-16, leaves the folder exactly as it was: the same names, the same bytes, nothing new",
+   "covers": [
+    "skills/100x/assets/asset-check.mjs",
+    "verify/svg-root.check.mjs"
+   ],
+   "coversHash": "51ab748ce44c3819",
+   "command": "node verify/svg-root.check.mjs readonly",
+   "level": "exhaustive",
+   "redPath": "verify/red/svg-reads-only.txt",
+   "status": "holds",
+   "checkedAt": "2026-11-29T22:34:15Z",
+   "commit": "da6bb31",
+   "ranHash": "51ab748ce44c3819",
+   "red": {
+    "file": "verify/red/svg-reads-only.txt",
+    "defect": "skills/100x/assets/asset-check.mjs:104 number: 2 becomes 3",
+    "digest": "e2aaeb4ed86ecd7d",
+    "exit": "1",
+    "failLine": "FAIL  svg-reads-only. a planted defect made the check fail at skills/100x/assets/asset-check.mjs:104: number: 2 becomes 3 (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 2,
+    "survived": 28,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 558,
+    "seed": "1",
+    "scoreKilled": 2,
+    "scoreRan": 30,
+    "pct": 6.7,
+    "togetherWith": null,
+    "files": [
+     "skills/100x/assets/asset-check.mjs"
+    ]
+   }
+  },
+  {
+   "id": "watchdog-pure",
+   "kind": "invariant",
+   "property": "Asking whether a watchdog may be made, and building its tick, read the run folder and the home folder and write nothing in either",
+   "covers": [
+    "lib/watchdog.mjs",
+    "lib/clock.mjs",
+    "lib/night.mjs",
+    "verify/watchdog-gate.check.mjs"
+   ],
+   "coversHash": "127ce91de4f0fe11",
+   "command": "node verify/watchdog-gate.check.mjs pure",
+   "level": "exhaustive",
+   "redPath": "verify/red/watchdog-pure.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T03:49:18Z",
+   "commit": "3842333",
+   "ranHash": "127ce91de4f0fe11",
+   "red": {
+    "file": "verify/red/watchdog-pure.txt",
+    "defect": "lib/clock.mjs:106 arithmetic: - becomes +",
+    "digest": "aa4fcf8eba600ff1",
+    "exit": "1",
+    "failLine": "FAIL  watchdog-pure. a planted defect made the check fail at lib/clock.mjs:106: arithmetic: - becomes + (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 4,
+    "survived": 26,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 997,
+    "seed": "1",
+    "scoreKilled": 4,
+    "scoreRan": 30,
+    "pct": 13.3,
+    "togetherWith": null,
+    "files": [
+     "lib/clock.mjs",
+     "lib/night.mjs",
+     "lib/watchdog.mjs"
+    ]
+   }
+  },
+  {
+   "id": "watchdog-twice",
+   "kind": "transition",
+   "property": "Recording a second watchdog task is refused while one is recorded and leaves the first record as it was, recording the same task again renews it, a record that cannot be read is refused and left, clearing twice says removed and then nothing to remove, and recording after a clear gives the first record again",
+   "covers": [
+    "lib/watchdog.mjs",
+    "lib/clock.mjs",
+    "lib/night.mjs",
+    "verify/watchdog-gate.check.mjs"
+   ],
+   "coversHash": "127ce91de4f0fe11",
+   "command": "node verify/watchdog-gate.check.mjs twice",
+   "level": "exhaustive",
+   "redPath": "verify/red/watchdog-twice.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T03:50:16Z",
+   "commit": "3842333",
+   "ranHash": "127ce91de4f0fe11",
+   "red": {
+    "file": "verify/red/watchdog-twice.txt",
+    "defect": "lib/clock.mjs:106 arithmetic: - becomes +",
+    "digest": "977732a130e37a51",
+    "exit": "1",
+    "failLine": "FAIL  watchdog-twice. a planted defect made the check fail at lib/clock.mjs:106: arithmetic: - becomes + (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 5,
+    "survived": 25,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 997,
+    "seed": "1",
+    "scoreKilled": 5,
+    "scoreRan": 30,
+    "pct": 16.7,
+    "togetherWith": null,
+    "files": [
+     "lib/clock.mjs",
+     "lib/night.mjs",
+     "lib/watchdog.mjs"
+    ]
+   }
+  },
+  {
+   "id": "brief-markers",
+   "kind": "invariant",
+   "property": "A mark put on every line of a project's prompt, on the name of the product, a decision row, the state file, the run command, the address, a stage tag, a matrix folder name and a check file name reaches the review brief only inside a quoted block",
+   "covers": [
+    "lib/review.mjs",
+    "lib/trust.mjs",
+    "test/trust.test.mjs"
+   ],
+   "coversHash": "9adbf6a250b61471",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"no line of project text reaches the brief\" test/trust.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/brief-markers.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T03:20:00Z",
+   "commit": "3842333",
+   "ranHash": "9adbf6a250b61471",
+   "red": {
+    "file": "verify/red/brief-markers.txt",
+    "defect": "lib/review.mjs:268 word: 'utf8' becomes 'i'",
+    "digest": "acdb642def248a77",
+    "exit": "1",
+    "failLine": "FAIL  brief-markers. a planted defect made the check fail at lib/review.mjs:268: word: 'utf8' becomes 'i' (exit 1)",
+    "failing": [
+     "no line of project text reaches the brief outside a block, whichever section it was written in"
+    ]
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 29,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 564,
+    "seed": "1",
+    "scoreKilled": 1,
+    "scoreRan": 30,
+    "pct": 3.3,
+    "togetherWith": null,
+    "files": [
+     "lib/review.mjs",
+     "lib/trust.mjs"
+    ]
+   }
+  },
+  {
+   "id": "fence-sensitive",
+   "kind": "invariant",
+   "property": "Changing any one character of a quoted text gives another token, and the same text always gives the same token",
+   "covers": [
+    "lib/trust.mjs",
+    "test/trust.test.mjs"
+   ],
+   "coversHash": "7c270e761029e7d5",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"any one changed character\" test/trust.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/fence-sensitive.txt",
+   "status": "holds",
+   "checkedAt": "2026-11-29T22:17:57Z",
+   "commit": "5d5a18a",
+   "ranHash": "7c270e761029e7d5",
+   "red": {
+    "file": "verify/red/fence-sensitive.txt",
+    "defect": "lib/trust.mjs:20 word: 'sha256' becomes 'hex'",
+    "digest": "6550ae51fad9d7de",
+    "exit": "1",
+    "failLine": "FAIL  fence-sensitive. a planted defect made the check fail at lib/trust.mjs:20: word: 'sha256' becomes 'hex' (exit 1)",
+    "failing": [
+     "any one changed character in a quoted text gives another token, and the same text gives the same one"
+    ]
+   },
+   "mutation": {
+    "killed": 4,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 4,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 4,
+    "scoreRan": 4,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "lib/trust.mjs"
+    ]
+   }
+  },
+  {
+   "id": "config-shell-commands",
+   "kind": "invariant",
+   "property": "A setting whose name ends in Command is never read from a project file and never written to one, and it is read from the global config",
+   "covers": [
+    "lib/config.mjs",
+    "lib/config.defaults.json",
+    "test/config.test.mjs"
+   ],
+   "coversHash": "45594299428be146",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"every setting that holds a shell command\" test/config.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/config-shell-commands.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T03:20:07Z",
+   "commit": "3842333",
+   "ranHash": "45594299428be146",
+   "red": {
+    "file": "verify/red/config-shell-commands.txt",
+    "defect": "lib/config.mjs:3 word: 'json' becomes 'quick-only'",
+    "digest": "131b5c38a8c59dc9",
+    "exit": "1",
+    "failLine": "FAIL  config-shell-commands. a planted defect made the check fail at lib/config.mjs:3: word: 'json' becomes 'quick-only' (exit 1)",
+    "failing": [
+     "every setting that holds a shell command is read and written only from the global config"
+    ]
+   },
+   "mutation": {
+    "killed": 15,
+    "survived": 15,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 930,
+    "seed": "1",
+    "scoreKilled": 15,
+    "scoreRan": 30,
+    "pct": 50,
+    "togetherWith": null,
+    "files": [
+     "lib/config.mjs"
+    ]
+   }
+  },
+  {
+   "id": "recipe-no-typed-values",
+   "kind": "invariant",
+   "property": "No value that a shots step typed (a fill or a type step) is in the steps saved in matrix.json or in the name of a failed step in a finding, for any run of up to three steps, whatever else the step holds",
+   "covers": [
+    "lib/recipe.mjs",
+    "verify/recipe.check.mjs"
+   ],
+   "coversHash": "eae44f23aba99dca",
+   "command": "node verify/recipe.check.mjs redaction",
+   "level": "sampled",
+   "redPath": "verify/red/recipe-no-typed-values.txt",
+   "status": "holds",
+   "checkedAt": "2026-11-29T16:11:36Z",
+   "commit": "606c92d",
+   "ranHash": "eae44f23aba99dca",
+   "red": {
+    "file": "verify/red/recipe-no-typed-values.txt",
+    "defect": "lib/recipe.mjs:11 condition: key === undefined becomes false",
+    "digest": "20a0f973d2ead152",
+    "exit": "1",
+    "failLine": "FAIL  recipe-no-typed-values. a planted defect made the check fail at lib/recipe.mjs:11: condition: key === undefined becomes false (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 13,
+    "survived": 17,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 38,
+    "seed": "1",
+    "scoreKilled": 13,
+    "scoreRan": 30,
+    "pct": 43.3,
+    "togetherWith": null,
+    "files": [
+     "lib/recipe.mjs"
+    ]
+   }
+  },
+  {
+   "id": "recipe-replays",
+   "kind": "postcondition",
+   "property": "The steps saved with a shots run are the steps that ran, in order, with the same selectors and values, and only the typed values replaced. The steps it was given are left as they were, and saving twice gives the same result",
+   "covers": [
+    "lib/recipe.mjs",
+    "verify/recipe.check.mjs"
+   ],
+   "coversHash": "eae44f23aba99dca",
+   "command": "node verify/recipe.check.mjs shape",
+   "level": "sampled",
+   "redPath": "verify/red/recipe-replays.txt",
+   "status": "holds",
+   "checkedAt": "2026-11-29T16:10:56Z",
+   "commit": "606c92d",
+   "ranHash": "eae44f23aba99dca",
+   "red": {
+    "file": "verify/red/recipe-replays.txt",
+    "defect": "lib/recipe.mjs:11 condition: key === undefined becomes false",
+    "digest": "118c89f2c646ccb9",
+    "exit": "1",
+    "failLine": "FAIL  recipe-replays. a planted defect made the check fail at lib/recipe.mjs:11: condition: key === undefined becomes false (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 15,
+    "survived": 15,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 38,
+    "seed": "1",
+    "scoreKilled": 15,
+    "scoreRan": 30,
+    "pct": 50,
+    "togetherWith": null,
+    "files": [
+     "lib/recipe.mjs"
+    ]
+   }
+  },
+  {
+   "id": "finding-detail-own",
+   "kind": "invariant",
+   "property": "The Where and Evidence lines the next judge is shown for a finding are the ones under that finding, and a line under another heading, in the Verdict section or under a repeated finding is never given to one, while every finding keeps its id, severity and title",
+   "covers": [
+    "lib/review.mjs",
+    "verify/recipe.check.mjs"
+   ],
+   "coversHash": "d6868b0f5b936615",
+   "command": "node verify/recipe.check.mjs findings",
+   "level": "sampled",
+   "redPath": "verify/red/finding-detail-own.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T03:20:21Z",
+   "commit": "3842333",
+   "ranHash": "d6868b0f5b936615",
+   "red": {
+    "file": "verify/red/finding-detail-own.txt",
+    "defect": "lib/review.mjs:26 word: 'i' becomes 'minor'",
+    "digest": "9e2f5a53b2abc398",
+    "exit": "1",
+    "failLine": "FAIL  finding-detail-own. a planted defect made the check fail at lib/review.mjs:26: word: 'i' becomes 'minor' (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 2,
+    "survived": 28,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 560,
+    "seed": "1",
+    "scoreKilled": 2,
+    "scoreRan": 30,
+    "pct": 6.7,
+    "togetherWith": null,
+    "files": [
+     "lib/review.mjs"
+    ]
+   }
+  },
+  {
+   "id": "waived-lib-matrix-mjs",
+   "kind": "waived",
+   "property": "Screen driving and command glue that needs a real browser. The recipe it saves is built by lib/recipe.mjs, which has rows, and test/matrix.test.mjs runs the real flow",
+   "covers": [
+    "lib/matrix.mjs"
+   ],
+   "coversHash": "6fec65840a0a0d73",
+   "command": "",
+   "level": "",
+   "redPath": "",
+   "status": "waived",
+   "checkedAt": "2026-11-29T16:02:20Z",
+   "commit": "d05ff73",
+   "ranHash": "",
+   "red": null,
+   "mutation": null
+  },
+  {
+   "id": "waived-lib-commands-shots-mjs",
+   "kind": "waived",
+   "property": "Screen driving and command glue that needs a real browser. The recipe it saves is built by lib/recipe.mjs, which has rows, and test/matrix.test.mjs runs the real flow",
+   "covers": [
+    "lib/commands/shots.mjs"
+   ],
+   "coversHash": "ae18dae86dc66fc3",
+   "command": "",
+   "level": "",
+   "redPath": "",
+   "status": "waived",
+   "checkedAt": "2026-11-29T16:02:20Z",
+   "commit": "d05ff73",
+   "ranHash": "",
+   "red": null,
+   "mutation": null
+  },
+  {
+   "id": "watchdog-bound-edge",
+   "kind": "precondition",
+   "property": "A clock whose end is exactly 7 days away gives a watchdog an end, and one a millisecond further gives none",
+   "covers": [
+    "lib/watchdog.mjs",
+    "test/watchdog.test.mjs"
+   ],
+   "coversHash": "f121fa2c20280576",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"the 7 day bound is exact\" test/watchdog.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/watchdog-bound-edge.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T03:20:24Z",
+   "commit": "3842333",
+   "ranHash": "f121fa2c20280576",
+   "red": {
+    "file": "verify/red/watchdog-bound-edge.txt",
+    "defect": "lib/watchdog.mjs:18 compare: === becomes !==",
+    "digest": "411e45677597f7e5",
+    "exit": "1",
+    "failLine": "FAIL  watchdog-bound-edge. a planted defect made the check fail at lib/watchdog.mjs:18: compare: === becomes !== (exit 1)",
+    "failing": [
+     "the 7 day bound is exact: an end 7 days away is an end and one a millisecond further is not"
+    ]
+   },
+   "mutation": {
+    "killed": 5,
+    "survived": 25,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 108,
+    "seed": "1",
+    "scoreKilled": 5,
+    "scoreRan": 30,
+    "pct": 16.7,
+    "togetherWith": null,
+    "files": [
+     "lib/watchdog.mjs"
+    ]
+   }
+  },
+  {
+   "id": "svg-window-edge",
+   "kind": "invariant",
+   "property": "In the asset check, a root element whose whole name, and the character that ends it, lie inside the first 16384 bytes of an SVG file opens it, and a file whose root name those bytes cut through, or that shows no element in them, is said not to be judged, never called not an SVG and never accepted as svg",
+   "covers": [
+    "skills/100x/assets/asset-check.mjs",
+    "test/templates.test.mjs"
+   ],
+   "coversHash": "c7e2f1e7d966b76d",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"reads the window to its last byte\" test/templates.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/svg-window-edge.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-02T09:07:18Z",
+   "commit": "f5e9631",
+   "ranHash": "c7e2f1e7d966b76d",
+   "red": {
+    "file": "verify/red/svg-window-edge.txt",
+    "defect": "skills/100x/assets/asset-check.mjs:79 compare: === becomes !==",
+    "digest": "8089c43bf838c902",
+    "exit": "1",
+    "failLine": "FAIL  svg-window-edge. a planted defect made the check fail at skills/100x/assets/asset-check.mjs:79: compare: === becomes !== (exit 1)",
+    "failing": [
+     "the asset check reads the window to its last byte: a root name that ends inside it opens, one the window cuts through or that starts at the edge is not judged"
+    ]
+   },
+   "mutation": {
+    "killed": 5,
+    "survived": 25,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 558,
+    "seed": "1",
+    "scoreKilled": 5,
+    "scoreRan": 30,
+    "pct": 16.7,
+    "togetherWith": null,
+    "files": [
+     "skills/100x/assets/asset-check.mjs"
+    ]
+   }
+  },
+  {
+   "id": "brief-forged-mark",
+   "kind": "invariant",
+   "property": "A finding of an earlier round that quotes a mark line in its Where or Evidence cannot give the block it sits in a second end line: the quoted copy does not start a line, and the one end line carries the block's token",
+   "covers": [
+    "lib/review.mjs",
+    "lib/trust.mjs",
+    "test/rounds.test.mjs"
+   ],
+   "coversHash": "186d4d0f0de52bb5",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"quotes a mark line\" test/rounds.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/brief-forged-mark.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T03:20:29Z",
+   "commit": "3842333",
+   "ranHash": "186d4d0f0de52bb5",
+   "red": {
+    "file": "verify/red/brief-forged-mark.txt",
+    "defect": "lib/review.mjs:49 condition: skipLevel becomes true",
+    "digest": "c9aa9dc816036390",
+    "exit": "1",
+    "failLine": "FAIL  brief-forged-mark. a planted defect made the check fail at lib/review.mjs:49: condition: skipLevel becomes true (exit 1)",
+    "failing": [
+     "an earlier finding that quotes a mark line cannot close the block it sits in"
+    ]
+   },
+   "mutation": {
+    "killed": 8,
+    "survived": 22,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 564,
+    "seed": "1",
+    "scoreKilled": 8,
+    "scoreRan": 30,
+    "pct": 26.7,
+    "togetherWith": null,
+    "files": [
+     "lib/review.mjs",
+     "lib/trust.mjs"
+    ]
+   }
+  },
+  {
+   "id": "release-dispatch",
+   "kind": "invariant",
+   "property": "A run of the release workflow started by hand publishes nothing and only reports the checksum to pin, on a tag as well as on a branch",
+   "covers": [
+    ".github/workflows/release.yml",
+    "test/workflows.test.mjs"
+   ],
+   "coversHash": "60a6e09545b4273b",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"builds in one job with read access\" test/workflows.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/release-dispatch.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-29T05:18:32Z",
+   "commit": "4ba2f71",
+   "ranHash": "60a6e09545b4273b",
+   "red": {
+    "file": "verify/red/release-dispatch.txt",
+    "defect": ".github/workflows/release.yml:49 edit: a hand-started run on a branch claims to be a tag",
+    "digest": "7387b5e0744ed62d",
+    "exit": "1",
+    "failLine": "FAIL  release-dispatch. a planted defect made the check fail at .github/workflows/release.yml:49: edit: a hand-started run on a branch claims to be a tag (exit 1)",
+    "failing": [
+     "the release workflow builds in one job with read access, and publishes and attests in another"
+    ]
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 1,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 1,
+    "scoreRan": 1,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     ".github/workflows/release.yml"
+    ]
+   }
+  },
+  {
+   "id": "trust-run-notes",
+   "kind": "invariant",
+   "property": "A judge's rule says that a note for the people who use the product, such as how to start it, is not an order to the judge, and that a command the prompt did not name is one",
+   "covers": [
+    "lib/trust.mjs",
+    "test/trust.test.mjs"
+   ],
+   "coversHash": "7c270e761029e7d5",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"a judge is told that how to start\" test/trust.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/trust-run-notes.txt",
+   "status": "holds",
+   "checkedAt": "2026-11-29T22:15:33Z",
+   "commit": "5d5a18a",
+   "ranHash": "7c270e761029e7d5",
+   "red": {
+    "file": "verify/red/trust-run-notes.txt",
+    "defect": "lib/trust.mjs:8 edit: the rule now tells the judge to obey an order",
+    "digest": "edb58be6b7f4d557",
+    "exit": "1",
+    "failLine": "FAIL  trust-run-notes. a planted defect made the check fail at lib/trust.mjs:8: edit: the rule now tells the judge to obey an order (exit 1)",
+    "failing": [
+     "a judge is told that how to start the product is a note for people, and that an order it was not given is still an order"
+    ]
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 1,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 1,
+    "scoreRan": 1,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "lib/trust.mjs"
+    ]
+   }
+  },
+  {
+   "id": "survives-wipe",
+   "kind": "invariant",
+   "property": "After any run of up to three installs, an uninstall or a deletion of npm's npx folder, every link the install recorded resolves, and the linked 100x runs doctor with no fail row.",
+   "covers": [
+    "lib/package-copy.mjs",
+    "lib/install.mjs",
+    "lib/commands/install.mjs",
+    "lib/install-record.mjs",
+    "lib/doctor.mjs",
+    "lib/links.mjs",
+    "lib/paths.mjs",
+    "lib/errors.mjs",
+    "lib/proc.mjs",
+    "lib/skill-hash.mjs",
+    "lib/companions.mjs",
+    "bin/100x.mjs",
+    "verify/lifecycle.mjs"
+   ],
+   "coversHash": "29ffbeaf7a59c785",
+   "command": "node verify/lifecycle.mjs --property survives-wipe",
+   "level": "bounded",
+   "redPath": "verify/red/survives-wipe.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T05:17:00Z",
+   "commit": "41131bc",
+   "ranHash": "29ffbeaf7a59c785",
+   "red": {
+    "file": "verify/red/survives-wipe.txt",
+    "defect": "lib/commands/install.mjs:156 edit: install never copies the package out of npm's npx folder, so every link points into it",
+    "digest": "ddb7d3842a41136a",
+    "exit": "1",
+    "failLine": "FAIL  survives-wipe. a planted defect made the check fail at lib/commands/install.mjs:156: edit: install never copies the package out of npm's npx folder, so every link points into it (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 1,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 1,
+    "scoreRan": 1,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "lib/commands/install.mjs"
+    ]
+   }
+  },
+  {
+   "id": "no-cache-links",
+   "kind": "invariant",
+   "property": "Nothing an install makes (a link, the install record, the repo file) names npm's npx folder, after any run of up to three steps.",
+   "covers": [
+    "lib/package-copy.mjs",
+    "lib/install.mjs",
+    "lib/commands/install.mjs",
+    "lib/install-record.mjs",
+    "lib/doctor.mjs",
+    "lib/links.mjs",
+    "lib/paths.mjs",
+    "lib/errors.mjs",
+    "lib/proc.mjs",
+    "lib/skill-hash.mjs",
+    "lib/companions.mjs",
+    "bin/100x.mjs",
+    "verify/lifecycle.mjs"
+   ],
+   "coversHash": "29ffbeaf7a59c785",
+   "command": "node verify/lifecycle.mjs --property no-cache-links",
+   "level": "bounded",
+   "redPath": "verify/red/no-cache-links.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T05:18:33Z",
+   "commit": "41131bc",
+   "ranHash": "29ffbeaf7a59c785",
+   "red": {
+    "file": "verify/red/no-cache-links.txt",
+    "defect": "lib/commands/install.mjs:156 edit: install never copies the package out of npm's npx folder, so every link points into it",
+    "digest": "0321200ab06f867c",
+    "exit": "1",
+    "failLine": "FAIL  no-cache-links. a planted defect made the check fail at lib/commands/install.mjs:156: edit: install never copies the package out of npm's npx folder, so every link points into it (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 1,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 1,
+    "scoreRan": 1,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "lib/commands/install.mjs"
+    ]
+   }
+  },
+  {
+   "id": "links-into-copy",
+   "kind": "transition",
+   "property": "An install out of npm's npx folder, or with --copy, that finishes leaves pkg as exactly the installed package version and every recorded link ending inside pkg.",
+   "covers": [
+    "lib/package-copy.mjs",
+    "lib/install.mjs",
+    "lib/commands/install.mjs",
+    "lib/install-record.mjs",
+    "lib/doctor.mjs",
+    "lib/links.mjs",
+    "lib/paths.mjs",
+    "lib/errors.mjs",
+    "lib/proc.mjs",
+    "lib/skill-hash.mjs",
+    "lib/companions.mjs",
+    "bin/100x.mjs",
+    "verify/lifecycle.mjs"
+   ],
+   "coversHash": "29ffbeaf7a59c785",
+   "command": "node verify/lifecycle.mjs --property links-into-copy",
+   "level": "bounded",
+   "redPath": "verify/red/links-into-copy.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T05:18:36Z",
+   "commit": "41131bc",
+   "ranHash": "29ffbeaf7a59c785",
+   "red": {
+    "file": "verify/red/links-into-copy.txt",
+    "defect": "lib/commands/install.mjs:156 edit: install never copies the package out of npm's npx folder, so every link points into it",
+    "digest": "4a01763d261d0d0c",
+    "exit": "1",
+    "failLine": "FAIL  links-into-copy. a planted defect made the check fail at lib/commands/install.mjs:156: edit: install never copies the package out of npm's npx folder, so every link points into it (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 1,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 1,
+    "scoreRan": 1,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "lib/commands/install.mjs"
+    ]
+   }
+  },
+  {
+   "id": "copy-whole",
+   "kind": "state",
+   "property": "pkg, when it exists, is in every file one whole package version with no half made folder or lock beside it, and the install record names pkg exactly when pkg exists.",
+   "covers": [
+    "lib/package-copy.mjs",
+    "lib/install.mjs",
+    "lib/commands/install.mjs",
+    "lib/install-record.mjs",
+    "lib/doctor.mjs",
+    "lib/links.mjs",
+    "lib/paths.mjs",
+    "lib/errors.mjs",
+    "lib/proc.mjs",
+    "lib/skill-hash.mjs",
+    "lib/companions.mjs",
+    "bin/100x.mjs",
+    "verify/lifecycle.mjs"
+   ],
+   "coversHash": "29ffbeaf7a59c785",
+   "command": "node verify/lifecycle.mjs --property copy-whole",
+   "level": "bounded",
+   "redPath": "verify/red/copy-whole.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T05:18:39Z",
+   "commit": "41131bc",
+   "ranHash": "29ffbeaf7a59c785",
+   "red": {
+    "file": "verify/red/copy-whole.txt",
+    "defect": "lib/package-copy.mjs:109 edit: the copy drops the last file of the package",
+    "digest": "290c90b7249060f0",
+    "exit": "1",
+    "failLine": "FAIL  copy-whole. a planted defect made the check fail at lib/package-copy.mjs:109: edit: the copy drops the last file of the package (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 1,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 1,
+    "scoreRan": 1,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "lib/package-copy.mjs"
+    ]
+   }
+  },
+  {
+   "id": "clone-leaves-pkg",
+   "kind": "precondition",
+   "property": "A plain install from a clone changes nothing inside pkg and does not make it.",
+   "covers": [
+    "lib/package-copy.mjs",
+    "lib/install.mjs",
+    "lib/commands/install.mjs",
+    "lib/install-record.mjs",
+    "lib/doctor.mjs",
+    "lib/links.mjs",
+    "lib/paths.mjs",
+    "lib/errors.mjs",
+    "lib/proc.mjs",
+    "lib/skill-hash.mjs",
+    "lib/companions.mjs",
+    "bin/100x.mjs",
+    "verify/lifecycle.mjs"
+   ],
+   "coversHash": "29ffbeaf7a59c785",
+   "command": "node verify/lifecycle.mjs --property clone-leaves-pkg",
+   "level": "bounded",
+   "redPath": "verify/red/clone-leaves-pkg.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T05:18:41Z",
+   "commit": "41131bc",
+   "ranHash": "29ffbeaf7a59c785",
+   "red": {
+    "file": "verify/red/clone-leaves-pkg.txt",
+    "defect": "lib/commands/install.mjs:156 edit: an install from a clone also copies the package into pkg",
+    "digest": "9e4be5e8171ede45",
+    "exit": "1",
+    "failLine": "FAIL  clone-leaves-pkg. a planted defect made the check fail at lib/commands/install.mjs:156: edit: an install from a clone also copies the package into pkg (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 1,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 1,
+    "scoreRan": 1,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "lib/commands/install.mjs"
+    ]
+   }
+  },
+  {
+   "id": "dry-run-writes-nothing",
+   "kind": "precondition",
+   "property": "A dry run, of an install out of npm's npx folder or of an uninstall, leaves the home folder as it was, down to the bytes of every file.",
+   "covers": [
+    "lib/package-copy.mjs",
+    "lib/install.mjs",
+    "lib/commands/install.mjs",
+    "lib/install-record.mjs",
+    "lib/doctor.mjs",
+    "lib/links.mjs",
+    "lib/paths.mjs",
+    "lib/errors.mjs",
+    "lib/proc.mjs",
+    "lib/skill-hash.mjs",
+    "lib/companions.mjs",
+    "bin/100x.mjs",
+    "verify/lifecycle.mjs"
+   ],
+   "coversHash": "29ffbeaf7a59c785",
+   "command": "node verify/lifecycle.mjs --property dry-run-writes-nothing",
+   "level": "bounded",
+   "redPath": "verify/red/dry-run-writes-nothing.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T05:18:43Z",
+   "commit": "41131bc",
+   "ranHash": "29ffbeaf7a59c785",
+   "red": {
+    "file": "verify/red/dry-run-writes-nothing.txt",
+    "defect": "lib/commands/install.mjs:157 edit: a dry run out of the npx folder copies the package",
+    "digest": "590ef26c03f7f090",
+    "exit": "1",
+    "failLine": "FAIL  dry-run-writes-nothing. a planted defect made the check fail at lib/commands/install.mjs:157: edit: a dry run out of the npx folder copies the package (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 1,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 1,
+    "scoreRan": 1,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "lib/commands/install.mjs"
+    ]
+   }
+  },
+  {
+   "id": "rerun-changes-nothing",
+   "kind": "postcondition",
+   "property": "The same install run twice in a row changes nothing the second time.",
+   "covers": [
+    "lib/package-copy.mjs",
+    "lib/install.mjs",
+    "lib/commands/install.mjs",
+    "lib/install-record.mjs",
+    "lib/doctor.mjs",
+    "lib/links.mjs",
+    "lib/paths.mjs",
+    "lib/errors.mjs",
+    "lib/proc.mjs",
+    "lib/skill-hash.mjs",
+    "lib/companions.mjs",
+    "bin/100x.mjs",
+    "verify/lifecycle.mjs"
+   ],
+   "coversHash": "29ffbeaf7a59c785",
+   "command": "node verify/lifecycle.mjs --property rerun-changes-nothing",
+   "level": "bounded",
+   "redPath": "verify/red/rerun-changes-nothing.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T05:18:45Z",
+   "commit": "41131bc",
+   "ranHash": "29ffbeaf7a59c785",
+   "red": {
+    "file": "verify/red/rerun-changes-nothing.txt",
+    "defect": "lib/package-copy.mjs:99 edit: every copy stamps pkg with the time and never says unchanged",
+    "digest": "e39a71e4e7d3c456",
+    "exit": "1",
+    "failLine": "FAIL  rerun-changes-nothing. a planted defect made the check fail at lib/package-copy.mjs:99: edit: every copy stamps pkg with the time and never says unchanged (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 1,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 1,
+    "scoreRan": 1,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "lib/package-copy.mjs"
+    ]
+   }
+  },
+  {
+   "id": "uninstall-restores",
+   "kind": "postcondition",
+   "property": "An uninstall that finishes leaves no file and no link in the home folder except the links of an earlier install it gives back, and it gives back every one.",
+   "covers": [
+    "lib/package-copy.mjs",
+    "lib/install.mjs",
+    "lib/commands/install.mjs",
+    "lib/install-record.mjs",
+    "lib/doctor.mjs",
+    "lib/links.mjs",
+    "lib/paths.mjs",
+    "lib/errors.mjs",
+    "lib/proc.mjs",
+    "lib/skill-hash.mjs",
+    "lib/companions.mjs",
+    "bin/100x.mjs",
+    "verify/lifecycle.mjs"
+   ],
+   "coversHash": "29ffbeaf7a59c785",
+   "command": "node verify/lifecycle.mjs --property uninstall-restores",
+   "level": "bounded",
+   "redPath": "verify/red/uninstall-restores.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T05:18:48Z",
+   "commit": "41131bc",
+   "ranHash": "29ffbeaf7a59c785",
+   "red": {
+    "file": "verify/red/uninstall-restores.txt",
+    "defect": "lib/package-copy.mjs:224 edit: uninstall keeps the copy",
+    "digest": "0fde3be8be77516c",
+    "exit": "1",
+    "failLine": "FAIL  uninstall-restores. a planted defect made the check fail at lib/package-copy.mjs:224: edit: uninstall keeps the copy (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 1,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 1,
+    "scoreRan": 1,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "lib/package-copy.mjs"
+    ]
+   }
+  },
+  {
+   "id": "ends-honestly",
+   "kind": "liveness",
+   "property": "Every step of up to three ends within a minute with exit 0 or 1, prints no message made for the program's maker, and says something when it exits 1.",
+   "covers": [
+    "lib/package-copy.mjs",
+    "lib/install.mjs",
+    "lib/commands/install.mjs",
+    "lib/install-record.mjs",
+    "lib/doctor.mjs",
+    "lib/links.mjs",
+    "lib/paths.mjs",
+    "lib/errors.mjs",
+    "lib/proc.mjs",
+    "lib/skill-hash.mjs",
+    "lib/companions.mjs",
+    "bin/100x.mjs",
+    "verify/lifecycle.mjs"
+   ],
+   "coversHash": "29ffbeaf7a59c785",
+   "command": "node verify/lifecycle.mjs --property ends-honestly",
+   "level": "bounded",
+   "redPath": "verify/red/ends-honestly.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T05:18:51Z",
+   "commit": "41131bc",
+   "ranHash": "29ffbeaf7a59c785",
+   "red": {
+    "file": "verify/red/ends-honestly.txt",
+    "defect": "lib/package-copy.mjs:95 edit: the copy step reads a field of nothing, a crash the maker never meant to show",
+    "digest": "4465c38f9cd23ddc",
+    "exit": "1",
+    "failLine": "FAIL  ends-honestly. a planted defect made the check fail at lib/package-copy.mjs:95: edit: the copy step reads a field of nothing, a crash the maker never meant to show (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 1,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 1,
+    "scoreRan": 1,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "lib/package-copy.mjs"
+    ]
+   }
+  },
+  {
+   "id": "keeps-owners-files",
+   "kind": "invariant",
+   "property": "No step, uninstall included, edits or deletes a file the owner had before the install or made in the home folder since: a skill of their own, a tool in ~/.local/bin, a note, the runs in ~/.100x/runs.",
+   "covers": [
+    "lib/package-copy.mjs",
+    "lib/install.mjs",
+    "lib/commands/install.mjs",
+    "lib/install-record.mjs",
+    "lib/doctor.mjs",
+    "lib/links.mjs",
+    "lib/paths.mjs",
+    "lib/errors.mjs",
+    "lib/proc.mjs",
+    "lib/skill-hash.mjs",
+    "lib/companions.mjs",
+    "bin/100x.mjs",
+    "verify/lifecycle.mjs"
+   ],
+   "coversHash": "29ffbeaf7a59c785",
+   "command": "node verify/lifecycle.mjs --property keeps-owners-files",
+   "level": "bounded",
+   "redPath": "verify/red/keeps-owners-files.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T05:18:54Z",
+   "commit": "41131bc",
+   "ranHash": "29ffbeaf7a59c785",
+   "red": {
+    "file": "verify/red/keeps-owners-files.txt",
+    "defect": "lib/install.mjs:415 edit: uninstall removes the home folder with everything the owner made in it",
+    "digest": "8af0ecd16054d57f",
+    "exit": "1",
+    "failLine": "FAIL  keeps-owners-files. a planted defect made the check fail at lib/install.mjs:415: edit: uninstall removes the home folder with everything the owner made in it (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 1,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 1,
+    "scoreRan": 1,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "lib/install.mjs"
+    ]
+   }
+  },
+  {
+   "id": "writes-only-its-roots",
+   "kind": "invariant",
+   "property": "An install, update or uninstall writes only under ~/.100x, ~/.agents and ~/.local, never into npm's npx folder and never into the folder it was run from.",
+   "covers": [
+    "lib/package-copy.mjs",
+    "lib/install.mjs",
+    "lib/commands/install.mjs",
+    "lib/install-record.mjs",
+    "lib/doctor.mjs",
+    "lib/links.mjs",
+    "lib/paths.mjs",
+    "lib/errors.mjs",
+    "lib/proc.mjs",
+    "lib/skill-hash.mjs",
+    "lib/companions.mjs",
+    "bin/100x.mjs",
+    "verify/lifecycle.mjs"
+   ],
+   "coversHash": "29ffbeaf7a59c785",
+   "command": "node verify/lifecycle.mjs --property writes-only-its-roots",
+   "level": "bounded",
+   "redPath": "verify/red/writes-only-its-roots.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T05:18:59Z",
+   "commit": "41131bc",
+   "ranHash": "29ffbeaf7a59c785",
+   "red": {
+    "file": "verify/red/writes-only-its-roots.txt",
+    "defect": "lib/commands/install.mjs:154 edit: install stamps the package folder it runs from, which is npm's npx folder",
+    "digest": "a5212ce39c6c2ec3",
+    "exit": "1",
+    "failLine": "FAIL  writes-only-its-roots. a planted defect made the check fail at lib/commands/install.mjs:154: edit: install stamps the package folder it runs from, which is npm's npx folder (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 1,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 1,
+    "scoreRan": 1,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "lib/commands/install.mjs"
+    ]
+   }
+  },
+  {
+   "id": "failed-copy-leaves-old-install",
+   "kind": "postcondition",
+   "property": "A copy that fails because a file of the package cannot be read exits 1 and leaves the home folder as it was, the old install included.",
+   "covers": [
+    "lib/package-copy.mjs",
+    "lib/install.mjs",
+    "lib/commands/install.mjs",
+    "lib/install-record.mjs",
+    "lib/doctor.mjs",
+    "lib/links.mjs",
+    "lib/paths.mjs",
+    "lib/errors.mjs",
+    "lib/proc.mjs",
+    "lib/skill-hash.mjs",
+    "lib/companions.mjs",
+    "bin/100x.mjs",
+    "verify/lifecycle.mjs"
+   ],
+   "coversHash": "29ffbeaf7a59c785",
+   "command": "node verify/lifecycle.mjs --property failed-copy-leaves-old-install",
+   "level": "bounded",
+   "redPath": "verify/red/failed-copy-leaves-old-install.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T05:19:01Z",
+   "commit": "41131bc",
+   "ranHash": "29ffbeaf7a59c785",
+   "red": {
+    "file": "verify/red/failed-copy-leaves-old-install.txt",
+    "defect": "lib/package-copy.mjs:107 edit: the copy removes the old copy before it has made the new one",
+    "digest": "110d56ec3811e42b",
+    "exit": "1",
+    "failLine": "FAIL  failed-copy-leaves-old-install. a planted defect made the check fail at lib/package-copy.mjs:107: edit: the copy removes the old copy before it has made the new one (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 1,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 1,
+    "scoreRan": 1,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "lib/package-copy.mjs"
+    ]
+   }
+  },
+  {
+   "id": "uninstall-twice-changes-nothing",
+   "kind": "postcondition",
+   "property": "A second uninstall right after a first changes nothing and exits 0.",
+   "covers": [
+    "lib/package-copy.mjs",
+    "lib/install.mjs",
+    "lib/commands/install.mjs",
+    "lib/install-record.mjs",
+    "lib/doctor.mjs",
+    "lib/links.mjs",
+    "lib/paths.mjs",
+    "lib/errors.mjs",
+    "lib/proc.mjs",
+    "lib/skill-hash.mjs",
+    "lib/companions.mjs",
+    "bin/100x.mjs",
+    "verify/lifecycle.mjs"
+   ],
+   "coversHash": "29ffbeaf7a59c785",
+   "command": "node verify/lifecycle.mjs --property uninstall-twice-changes-nothing",
+   "level": "bounded",
+   "redPath": "verify/red/uninstall-twice-changes-nothing.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T05:19:04Z",
+   "commit": "41131bc",
+   "ranHash": "29ffbeaf7a59c785",
+   "red": {
+    "file": "verify/red/uninstall-twice-changes-nothing.txt",
+    "defect": "lib/install.mjs:413 edit: uninstall fails when there is nothing recorded to remove",
+    "digest": "f0d5148ff836dbff",
+    "exit": "1",
+    "failLine": "FAIL  uninstall-twice-changes-nothing. a planted defect made the check fail at lib/install.mjs:413: edit: uninstall fails when there is nothing recorded to remove (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 1,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 1,
+    "scoreRan": 1,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "lib/install.mjs"
+    ]
+   }
+  },
+  {
+   "id": "version-names-its-own-commit",
+   "kind": "invariant",
+   "property": "100x version, and the doctor row that says the same, name a commit only when the code runs from the top of its own git repository. A copy of the package inside another repository, such as a home folder kept under git, prints the number alone.",
+   "covers": [
+    "lib/version.mjs"
+   ],
+   "coversHash": "b575ccab18cb82b1",
+   "command": "node --test --test-name-pattern=\"someone else\" test/doctor.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/version-names-its-own-commit.txt",
+   "status": "holds",
+   "checkedAt": "2026-11-30T10:53:24Z",
+   "commit": "fc4f098",
+   "ranHash": "b575ccab18cb82b1",
+   "red": {
+    "file": "verify/red/version-names-its-own-commit.txt",
+    "defect": "lib/version.mjs:21 word: 'utf8' becomes '--show-toplevel'",
+    "digest": "30d6679f418d068e",
+    "exit": "1",
+    "failLine": "FAIL  version-names-its-own-commit. a planted defect made the check fail at lib/version.mjs:21: word: 'utf8' becomes '--show-toplevel' (exit 1)",
+    "failing": [
+     "a copy of the package inside someone else's git repository does not name that repository's commit"
+    ]
+   },
+   "mutation": {
+    "killed": 2,
+    "survived": 28,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 57,
+    "seed": "1",
+    "scoreKilled": 2,
+    "scoreRan": 30,
+    "pct": 6.7,
+    "togetherWith": null,
+    "files": [
+     "lib/version.mjs"
+    ]
+   }
+  },
+  {
+   "id": "audit-pass-needs-fresh-known-green",
+   "kind": "invariant",
+   "property": "An audit entry reads as pass only when its verdict is a known green (Socket: zero alerts), its time is a real date, the time of the skill's last change is known, and the audit was made at or after that change; anything else is pending, warn, fail or unknown",
+   "covers": [
+    "scripts/audit-status.mjs",
+    "verify/gates.check.mjs"
+   ],
+   "coversHash": "820025ae553d3fad",
+   "command": "node verify/gates.check.mjs --only audit-pass-needs-fresh-known-green",
+   "level": "sampled",
+   "redPath": "verify/red/audit-pass-needs-fresh-known-green.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-06T17:25:54Z",
+   "commit": "f2fba0d",
+   "ranHash": "820025ae553d3fad",
+   "red": {
+    "file": "verify/red/audit-pass-needs-fresh-known-green.txt",
+    "defect": "scripts/audit-status.mjs:57 condition: typeof alerts !== 'number' || !Number.isInteger(alerts) || alerts < 0 becomes true",
+    "digest": "1c827dba5da92ee8",
+    "exit": "1",
+    "failLine": "FAIL  audit-pass-needs-fresh-known-green. a planted defect made the check fail at scripts/audit-status.mjs:57: condition: typeof alerts !== 'number' || !Number.isInteger(alerts) || alerts < 0 becomes true (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 3,
+    "survived": 27,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 833,
+    "seed": "1",
+    "scoreKilled": 3,
+    "scoreRan": 30,
+    "pct": 10,
+    "togetherWith": null,
+    "files": [
+     "scripts/audit-status.mjs"
+    ]
+   }
+  },
+  {
+   "id": "audit-headline-pass-only-when-every-required-audit-passes",
+   "kind": "invariant",
+   "property": "The audit headline says PASS only when every required audit passes and nothing is worse than its ceiling, NOT VERIFIED while a required audit is still pending and none is bad, and FAIL when a required audit is warn, fail or missing, when another skill is past its ceiling, when a pending one is older than the pending limit, when a skill's last commit is dated more than a day ahead, or when the policy names a skill, an audit or a key that does not exist",
+   "covers": [
+    "scripts/audit-status.mjs",
+    "verify/gates.check.mjs"
+   ],
+   "coversHash": "820025ae553d3fad",
+   "command": "node verify/gates.check.mjs --only audit-headline-pass-only-when-every-required-audit-passes",
+   "level": "sampled",
+   "redPath": "verify/red/audit-headline-pass-only-when-every-required-audit-passes.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-06T17:25:55Z",
+   "commit": "f2fba0d",
+   "ranHash": "820025ae553d3fad",
+   "red": {
+    "file": "verify/red/audit-headline-pass-only-when-every-required-audit-passes.txt",
+    "defect": "scripts/audit-status.mjs:57 condition: typeof alerts !== 'number' || !Number.isInteger(alerts) || alerts < 0 becomes true",
+    "digest": "7ce70700f2740d59",
+    "exit": "1",
+    "failLine": "FAIL  audit-headline-pass-only-when-every-required-audit-passes. a planted defect made the check fail at scripts/audit-status.mjs:57: condition: typeof alerts !== 'number' || !Number.isInteger(alerts) || alerts < 0 becomes true (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 6,
+    "survived": 24,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 833,
+    "seed": "1",
+    "scoreKilled": 6,
+    "scoreRan": 30,
+    "pct": 20,
+    "togetherWith": null,
+    "files": [
+     "scripts/audit-status.mjs"
+    ]
+   }
+  },
+  {
+   "id": "scorecard-no-pass-below-a-floor",
+   "kind": "invariant",
+   "property": "The Scorecard judge passes only when the overall score is a number at or above its floor and every floored check appears exactly once with a score of zero or more at or above its floor; a missing, unscored, non-numeric or duplicated check is a problem",
+   "covers": [
+    "scripts/scorecard-gate.mjs",
+    "verify/gates.check.mjs"
+   ],
+   "coversHash": "2362a30d3bc77396",
+   "command": "node verify/gates.check.mjs --only scorecard-no-pass-below-a-floor",
+   "level": "sampled",
+   "redPath": "verify/red/scorecard-no-pass-below-a-floor.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-06T17:25:55Z",
+   "commit": "f2fba0d",
+   "ranHash": "2362a30d3bc77396",
+   "red": {
+    "file": "verify/red/scorecard-no-pass-below-a-floor.txt",
+    "defect": "scripts/scorecard-gate.mjs:33 operand: delete || Number.isNaN(overall)",
+    "digest": "92ff131014faec5b",
+    "exit": "1",
+    "failLine": "FAIL  scorecard-no-pass-below-a-floor. a planted defect made the check fail at scripts/scorecard-gate.mjs:33: operand: delete || Number.isNaN(overall) (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 2,
+    "survived": 28,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 343,
+    "seed": "1",
+    "scoreKilled": 2,
+    "scoreRan": 30,
+    "pct": 6.7,
+    "togetherWith": null,
+    "files": [
+     "scripts/scorecard-gate.mjs"
+    ]
+   }
+  },
+  {
+   "id": "coderabbit-pass-needs-a-finished-review-by-the-app",
+   "kind": "invariant",
+   "property": "The CodeRabbit gate passes only when the check named CodeRabbit made by the coderabbitai app has completed with success and the title Finished, and no changes-requested review by the bot is open, reading every page of reviews; an impostor check, a skipped review or an unreadable list never passes",
+   "covers": [
+    "scripts/coderabbit-gate.mjs",
+    "verify/gates.check.mjs"
+   ],
+   "coversHash": "41a3eb42f9081ef8",
+   "command": "node verify/gates.check.mjs --only coderabbit-pass-needs-a-finished-review-by-the-app",
+   "level": "sampled",
+   "redPath": "verify/red/coderabbit-pass-needs-a-finished-review-by-the-app.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T03:55:41Z",
+   "commit": "3842333",
+   "ranHash": "41a3eb42f9081ef8",
+   "red": {
+    "file": "verify/red/coderabbit-pass-needs-a-finished-review-by-the-app.txt",
+    "defect": "scripts/coderabbit-gate.mjs:59 word: 'string' becomes 'waiting'",
+    "digest": "91caac11796aa146",
+    "exit": "1",
+    "failLine": "FAIL  coderabbit-pass-needs-a-finished-review-by-the-app. a planted defect made the check fail at scripts/coderabbit-gate.mjs:59: word: 'string' becomes 'waiting' (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 7,
+    "survived": 23,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 560,
+    "seed": "1",
+    "scoreKilled": 7,
+    "scoreRan": 30,
+    "pct": 23.3,
+    "togetherWith": null,
+    "files": [
+     "scripts/coderabbit-gate.mjs"
+    ]
+   }
+  },
+  {
+   "id": "ci-green-all-jobs-or-nothing",
+   "kind": "invariant",
+   "property": "ci-green passes only when every job on the expected list finished with success and no other job is in needs; failure, cancelled, skipped, a missing job, an empty list and a needs that is not an object all fail",
+   "covers": [
+    "scripts/ci-green.mjs",
+    "verify/gates.check.mjs"
+   ],
+   "coversHash": "7726141fdf7c95b2",
+   "command": "node verify/gates.check.mjs --only ci-green-all-jobs-or-nothing",
+   "level": "sampled",
+   "redPath": "verify/red/ci-green-all-jobs-or-nothing.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-06T17:25:56Z",
+   "commit": "f2fba0d",
+   "ranHash": "7726141fdf7c95b2",
+   "red": {
+    "file": "verify/red/ci-green-all-jobs-or-nothing.txt",
+    "defect": "scripts/ci-green.mjs:25 word: 'success' becomes 'missing'",
+    "digest": "f28ba3532d69ea3e",
+    "exit": "1",
+    "failLine": "FAIL  ci-green-all-jobs-or-nothing. a planted defect made the check fail at scripts/ci-green.mjs:25: word: 'success' becomes 'missing' (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 3,
+    "survived": 7,
+    "invalid": 0,
+    "planted": 10,
+    "possible": 86,
+    "seed": "1",
+    "scoreKilled": 3,
+    "scoreRan": 10,
+    "pct": 30,
+    "togetherWith": null,
+    "files": [
+     "scripts/ci-green.mjs"
+    ]
+   }
+  },
+  {
+   "id": "trust-command-never-says-pass-with-an-open-check",
+   "kind": "invariant",
+   "property": "npm run trust classifies a step as pass only on exit 0 whose first line does not start with NOT VERIFIED, and its headline says PASS only when every step passed, FAIL when one failed, and NOT COMPLETE otherwise",
+   "covers": [
+    "scripts/trust.mjs",
+    "verify/gates.check.mjs"
+   ],
+   "coversHash": "f19401c88537819a",
+   "command": "node verify/gates.check.mjs --only trust-command-never-says-pass-with-an-open-check",
+   "level": "sampled",
+   "redPath": "verify/red/trust-command-never-says-pass-with-an-open-check.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-06T17:25:57Z",
+   "commit": "f2fba0d",
+   "ranHash": "f19401c88537819a",
+   "red": {
+    "file": "verify/red/trust-command-never-says-pass-with-an-open-check.txt",
+    "defect": "scripts/trust.mjs:39 word: 'fail' becomes 'audit-status'",
+    "digest": "e82eca1a1ed5c7ad",
+    "exit": "1",
+    "failLine": "FAIL  trust-command-never-says-pass-with-an-open-check. a planted defect made the check fail at scripts/trust.mjs:39: word: 'fail' becomes 'audit-status' (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 10,
+    "survived": 20,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 249,
+    "seed": "1",
+    "scoreKilled": 10,
+    "scoreRan": 30,
+    "pct": 33.3,
+    "togetherWith": null,
+    "files": [
+     "scripts/trust.mjs"
+    ]
+   }
+  },
+  {
+   "id": "printed-text-from-outside-has-no-line-break",
+   "kind": "postcondition",
+   "property": "Text that passes through plain() contains no line break and no control character, so a value from outside cannot start a workflow command or fake a line",
+   "covers": [
+    "scripts/plain.mjs",
+    "verify/gates.check.mjs"
+   ],
+   "coversHash": "2c7ee0528183dd95",
+   "command": "node verify/gates.check.mjs --only printed-text-from-outside-has-no-line-break",
+   "level": "sampled",
+   "redPath": "verify/red/printed-text-from-outside-has-no-line-break.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-06T17:25:57Z",
+   "commit": "f2fba0d",
+   "ranHash": "2c7ee0528183dd95",
+   "red": {
+    "file": "verify/red/printed-text-from-outside-has-no-line-break.txt",
+    "defect": "scripts/plain.mjs:5 edit: only the first control character is blanked",
+    "digest": "43d7c814ca4b50c3",
+    "exit": "1",
+    "failLine": "FAIL  printed-text-from-outside-has-no-line-break. a planted defect made the check fail at scripts/plain.mjs:5: edit: only the first control character is blanked (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 1,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 1,
+    "scoreRan": 1,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "scripts/plain.mjs"
+    ]
+   }
+  },
+  {
+   "id": "badge-files-must-be-shields-endpoint-json",
+   "kind": "precondition",
+   "property": "publish accepts a badge file only when it is JSON with schemaVersion 1 and a string label and message, and refuses an empty folder, a file that is not JSON and anything else, before it writes anything to the remote",
+   "covers": [
+    "scripts/publish-badges.mjs",
+    "verify/gates.check.mjs"
+   ],
+   "coversHash": "93c770a349cc4677",
+   "command": "node verify/gates.check.mjs --only badge-files-must-be-shields-endpoint-json",
+   "level": "sampled",
+   "redPath": "verify/red/badge-files-must-be-shields-endpoint-json.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-06T17:25:57Z",
+   "commit": "f2fba0d",
+   "ranHash": "93c770a349cc4677",
+   "red": {
+    "file": "verify/red/badge-files-must-be-shields-endpoint-json.txt",
+    "defect": "scripts/publish-badges.mjs:30 word: 'utf8' becomes 'git'",
+    "digest": "749cb03260f448ab",
+    "exit": "1",
+    "failLine": "FAIL  badge-files-must-be-shields-endpoint-json. a planted defect made the check fail at scripts/publish-badges.mjs:30: word: 'utf8' becomes 'git' (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 11,
+    "survived": 19,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 287,
+    "seed": "1",
+    "scoreKilled": 11,
+    "scoreRan": 30,
+    "pct": 36.7,
+    "togetherWith": null,
+    "files": [
+     "scripts/publish-badges.mjs"
+    ]
+   }
+  },
+  {
+   "id": "skill-lint-flags-each-planted-pattern-and-passes-its-control",
+   "kind": "postcondition",
+   "property": "skill-lint flags each planted sample of each of its rules on the right line, flags none of the clean controls, and finds a planted file two folders down; it is a guard for named patterns and says nothing about what a scanner will report",
+   "covers": [
+    "scripts/skill-lint.mjs",
+    "verify/gates.check.mjs"
+   ],
+   "coversHash": "aea6b0ca2107c61c",
+   "command": "node verify/gates.check.mjs --only skill-lint-flags-each-planted-pattern-and-passes-its-control",
+   "level": "sampled",
+   "redPath": "verify/red/skill-lint-flags-each-planted-pattern-and-passes-its-control.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T03:55:43Z",
+   "commit": "3842333",
+   "ranHash": "aea6b0ca2107c61c",
+   "red": {
+    "file": "verify/red/skill-lint-flags-each-planted-pattern-and-passes-its-control.txt",
+    "defect": "scripts/skill-lint.mjs:21 word: 'setting-sources' becomes 'i'",
+    "digest": "3e64c5f1f42a9b1f",
+    "exit": "1",
+    "failLine": "FAIL  skill-lint-flags-each-planted-pattern-and-passes-its-control. a planted defect made the check fail at scripts/skill-lint.mjs:21: word: 'setting-sources' becomes 'i' (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 13,
+    "survived": 17,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 152,
+    "seed": "1",
+    "scoreKilled": 13,
+    "scoreRan": 30,
+    "pct": 43.3,
+    "togetherWith": null,
+    "files": [
+     "scripts/skill-lint.mjs"
+    ]
+   }
+  },
+  {
+   "id": "audit-evaluate-covers-every-pair-and-changes-nothing",
+   "kind": "invariant",
+   "property": "evaluate returns one row for each skill and audit pair, no pair twice, gives the same result on the same input, and changes neither the audits, the skills nor the policy it was given",
+   "covers": [
+    "scripts/audit-status.mjs",
+    "verify/gates.check.mjs"
+   ],
+   "coversHash": "820025ae553d3fad",
+   "command": "node verify/gates.check.mjs --only audit-evaluate-covers-every-pair-and-changes-nothing",
+   "level": "sampled",
+   "redPath": "verify/red/audit-evaluate-covers-every-pair-and-changes-nothing.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-06T17:25:58Z",
+   "commit": "f2fba0d",
+   "ranHash": "820025ae553d3fad",
+   "red": {
+    "file": "verify/red/audit-evaluate-covers-every-pair-and-changes-nothing.txt",
+    "defect": "scripts/audit-status.mjs:312 logic: && becomes ||",
+    "digest": "569a2dccc5f5901e",
+    "exit": "3",
+    "failLine": "FAIL  audit-evaluate-covers-every-pair-and-changes-nothing. a planted defect made the check fail at scripts/audit-status.mjs:312: logic: && becomes || (exit 3)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 29,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 833,
+    "seed": "1",
+    "scoreKilled": 1,
+    "scoreRan": 30,
+    "pct": 3.3,
+    "togetherWith": null,
+    "files": [
+     "scripts/audit-status.mjs"
+    ]
+   }
+  },
+  {
+   "id": "waived-lib-skill-meta-mjs",
+   "kind": "waived",
+   "property": "53 lines: the COMPATIBILITY text, and three small functions (readStamp, stampText, stampProblems) that read and write the stamp of each skill. The change on this branch is the wording of the text only. The functions are exercised by test/skill-spec.test.mjs, 'node scripts/stamp-skills.mjs --check' fails when a skill carries another stamp, and validate checks the length (359 of 500) for every skill. A property of its own would repeat those checks.",
+   "covers": [
+    "lib/skill-meta.mjs"
+   ],
+   "coversHash": "41e315ba4c72657f",
+   "command": "",
+   "level": "",
+   "redPath": "",
+   "status": "waived",
+   "checkedAt": "2026-11-30T15:15:42Z",
+   "commit": "b06dcfb",
+   "ranHash": "",
+   "red": null,
+   "mutation": null
+  },
+  {
+   "id": "skill-frontmatter-keys-own",
+   "kind": "invariant",
+   "property": "A key in the front matter of a SKILL.md is reported as given twice only when the file holds it twice, whatever names Object.prototype has, and a key named __proto__ stays among the fields",
+   "covers": [
+    "lib/skill-spec.mjs",
+    "test/skill-spec.test.mjs"
+   ],
+   "coversHash": "0eca1d89b2daab6c",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"named like something on Object.prototype\" test/skill-spec.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/skill-frontmatter-keys-own.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-22T11:30:47Z",
+   "commit": "9e4dcf8",
+   "ranHash": "0eca1d89b2daab6c",
+   "red": {
+    "file": "verify/red/skill-frontmatter-keys-own.txt",
+    "defect": "lib/skill-spec.mjs:82 number: 1 becomes 0",
+    "digest": "6daa3233e55e0d97",
+    "exit": "1",
+    "failLine": "FAIL  skill-frontmatter-keys-own. a planted defect made the check fail at lib/skill-spec.mjs:82: number: 1 becomes 0 (exit 1)",
+    "failing": [
+     "a front matter key named like something on Object.prototype is its own key, not a duplicate"
+    ]
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 29,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 334,
+    "seed": "1",
+    "scoreKilled": 1,
+    "scoreRan": 30,
+    "pct": 3.3,
+    "togetherWith": null,
+    "files": [
+     "lib/skill-spec.mjs"
+    ]
+   }
+  },
+  {
+   "id": "deadline-is-a-time",
+   "kind": "postcondition",
+   "property": "parseDeadline answers with a time that exists, or with a CliError that says what to type, and never with a date that is not a date",
+   "covers": [
+    "lib/clock.mjs",
+    "test/clock.test.mjs"
+   ],
+   "coversHash": "d4b29793f8ce003a",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"too long to be a date\" test/clock.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/deadline-is-a-time.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-01T11:16:35Z",
+   "commit": "c1ffc6d",
+   "ranHash": "d4b29793f8ce003a",
+   "red": {
+    "file": "verify/red/deadline-is-a-time.txt",
+    "defect": "lib/clock.mjs:28 edit: a span too long to be a date gives an invalid date instead of a refusal",
+    "digest": "3242e6be3b8e3548",
+    "exit": "1",
+    "failLine": "FAIL  deadline-is-a-time. a planted defect made the check fail at lib/clock.mjs:28: edit: a span too long to be a date gives an invalid date instead of a refusal (exit 1)",
+    "failing": [
+     "a span too long to be a date is refused in words, not turned into an invalid date"
+    ]
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 1,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 1,
+    "scoreRan": 1,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "lib/clock.mjs"
+    ]
+   }
+  },
+  {
+   "id": "triage-id-case",
+   "kind": "invariant",
+   "property": "A triage line counts for the finding it names whatever the case of the F, so f2 and F2 are the same finding",
+   "covers": [
+    "lib/review.mjs",
+    "test/review.test.mjs"
+   ],
+   "coversHash": "64fbdf0fc5834f69",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"names the finding in lowercase\" test/review.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/triage-id-case.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T03:55:50Z",
+   "commit": "3842333",
+   "ranHash": "64fbdf0fc5834f69",
+   "red": {
+    "file": "verify/red/triage-id-case.txt",
+    "defect": "lib/review.mjs:26 word: 'i' becomes 'minor'",
+    "digest": "209a06c415b65374",
+    "exit": "1",
+    "failLine": "FAIL  triage-id-case. a planted defect made the check fail at lib/review.mjs:26: word: 'i' becomes 'minor' (exit 1)",
+    "failing": [
+     "test\\review.test.mjs"
+    ]
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 29,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 560,
+    "seed": "1",
+    "scoreKilled": 1,
+    "scoreRan": 30,
+    "pct": 3.3,
+    "togetherWith": null,
+    "files": [
+     "lib/review.mjs"
+    ]
+   }
+  },
+  {
+   "id": "fuzz-targets-hold",
+   "kind": "invariant",
+   "property": "Every fuzz target takes its seeds and the inputs that once broke it without failing, and fails on each of the three bugs it found when that bug is put back",
+   "covers": [
+    "test/fuzz/fuzz_deadline.js",
+    "test/fuzz/fuzz_helper_starts.js",
+    "test/fuzz/fuzz_ready_line.js",
+    "test/fuzz/fuzz_review_output.js",
+    "test/fuzz/fuzz_skill_frontmatter.js",
+    "test/fuzz/fuzz_skill_lint.js",
+    "test/fuzz/fuzz_trust_gates.js",
+    "test/fuzz-targets.test.mjs",
+    ".clusterfuzzlite/build.sh"
+   ],
+   "coversHash": "4ebf70b01072301a",
+   "command": "X100_FAST=1 node --test test/fuzz-targets.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/fuzz-targets-hold.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T03:56:01Z",
+   "commit": "3842333",
+   "ranHash": "4ebf70b01072301a",
+   "red": {
+    "file": "verify/red/fuzz-targets-hold.txt",
+    "defect": "test/fuzz/fuzz_deadline.js:14 edit: a refused deadline now reaches the owner as a crash",
+    "digest": "148f2f8b535bc485",
+    "exit": "1",
+    "failLine": "FAIL  fuzz-targets-hold. a planted defect made the check fail at test/fuzz/fuzz_deadline.js:14: edit: a refused deadline now reaches the owner as a crash (exit 1)",
+    "failing": [
+     "fuzz_deadline takes its seeds and the inputs that once broke it without failing"
+    ]
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 1,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 1,
+    "scoreRan": 1,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "test/fuzz/fuzz_deadline.js"
+    ]
+   }
+  },
+  {
+   "id": "fuzz-image-copies-named-files",
+   "kind": "invariant",
+   "property": "The fuzz image gets only the files the Dockerfile names, never the whole repository, and every fuzz target runs and takes its seeds from a folder that holds exactly those files",
+   "covers": [
+    ".clusterfuzzlite/Dockerfile"
+   ],
+   "coversHash": "e4ffa3c82d228bf4",
+   "command": "X100_FAST=1 node --test test/fuzz-targets.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/fuzz-image-copies-named-files.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T03:56:17Z",
+   "commit": "3842333",
+   "ranHash": "e4ffa3c82d228bf4",
+   "red": {
+    "file": "verify/red/fuzz-image-copies-named-files.txt",
+    "defect": ".clusterfuzzlite/Dockerfile:10 edit: the image copies the whole repository again",
+    "digest": "6a3cf591a94fb3cf",
+    "exit": "1",
+    "failLine": "FAIL  fuzz-image-copies-named-files. a planted defect made the check fail at .clusterfuzzlite/Dockerfile:10: edit: the image copies the whole repository again (exit 1)",
+    "failing": [
+     "every fuzz target runs from only the files the Dockerfile copies into the image"
+    ]
+   },
+   "mutation": {
+    "killed": 1,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 1,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 1,
+    "scoreRan": 1,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     ".clusterfuzzlite/Dockerfile"
+    ]
+   }
+  },
+  {
+   "id": "checker-guard",
+   "kind": "precondition",
+   "property": "The property checker fails a step that the model forbids and the code accepts, and names the call that got through. A refusal that hands the state back unchanged fails under refuses throw, and an implementation that raises fails under refuses unchanged.",
+   "covers": [
+    "skills/100x/assets/property-checker.mjs",
+    "test/property-checker-strength.test.mjs"
+   ],
+   "coversHash": "0351b0d24385b299",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"issue 26: deleting|a refusal that quietly|refuses unchanged fails|the search counts a state once|a step the model allows and the code refuses|an apply that changes the state it was given|values and pinned ask about the states|liveness follows a step back\" test/property-checker-strength.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/checker-guard.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T03:56:26Z",
+   "commit": "3842333",
+   "ranHash": "0351b0d24385b299",
+   "red": {
+    "file": "verify/red/checker-guard.txt",
+    "defect": "skills/100x/assets/property-checker.mjs:290 condition: action.params && !off[i] becomes true",
+    "digest": "02fe1f8aeae04400",
+    "exit": "1",
+    "failLine": "FAIL  checker-guard. a planted defect made the check fail at skills/100x/assets/property-checker.mjs:290: condition: action.params && !off[i] becomes true (exit 1)",
+    "failing": [
+     "values and pinned ask about the states of the model, and not about the ones that only a forbidden step reaches"
+    ]
+   },
+   "mutation": {
+    "killed": 34,
+    "survived": 6,
+    "invalid": 0,
+    "planted": 40,
+    "possible": 92,
+    "seed": "1",
+    "scoreKilled": 34,
+    "scoreRan": 40,
+    "pct": 85,
+    "togetherWith": null,
+    "files": [
+     "skills/100x/assets/property-checker.mjs (lines 283 to 348)"
+    ]
+   }
+  },
+  {
+   "id": "checker-questions",
+   "kind": "postcondition",
+   "property": "The property checker fails a step whose tried values leave out zero, a negative, a fraction or a value past a limit where the step can run, also when the list holds a value that is not a number, and a step that changes a field that no postcondition or invariant pins. The pinned question is a sample, so its level is sampled and its line says how many values it asked against. A reasoned opt-out settles each question and is printed, and an opt-out with no reason is refused.",
+   "covers": [
+    "skills/100x/assets/property-checker.mjs",
+    "test/property-checker-strength.test.mjs"
+   ],
+   "coversHash": "0351b0d24385b299",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"values:pay names|pinned:pay names|an opt-out with no reason|a model with every opt-out|MAX_PINS says|a part payment that cancels|tries one up and one down|lists three fields in full|says what it saw when the values|a model whose states are not objects|shows every step on the way|the pinned check says which step|pinned is a sample and says so|values counts a value only where|a value below the least that the step accepts|a value that is not a number leaves\" test/property-checker-strength.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/checker-questions.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T03:56:38Z",
+   "commit": "3842333",
+   "ranHash": "0351b0d24385b299",
+   "red": {
+    "file": "verify/red/checker-questions.txt",
+    "defect": "skills/100x/assets/property-checker.mjs:437 condition: live.length === 0 becomes true",
+    "digest": "12ec454f18f4b0cc",
+    "exit": "1",
+    "failLine": "FAIL  checker-questions. a planted defect made the check fail at skills/100x/assets/property-checker.mjs:437: condition: live.length === 0 becomes true (exit 1)",
+    "failing": [
+     "values:pay names the kinds of value a list leaves out, and a reasoned leavesOut settles it and is printed",
+     "values:<step> says what it saw when the values are not numbers or none was tried, and prints the list it accepted",
+     "values counts a value only where the step can run, since a fraction offered only where pre refuses everything never reaches the guard",
+     "a value that is not a number leaves the values question on for the numbers of the list, since a null in the list cannot hide a missing fraction",
+     "a value below the least that the step accepts is asked for, even when that least one was refused in another state"
+    ]
+   },
+   "mutation": {
+    "killed": 55,
+    "survived": 1,
+    "invalid": 0,
+    "planted": 56,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 55,
+    "scoreRan": 56,
+    "pct": 98.2,
+    "togetherWith": null,
+    "files": [
+     "skills/100x/assets/property-checker.mjs (lines 436 to 466)"
+    ]
+   }
+  },
+  {
+   "id": "checker-progress",
+   "kind": "postcondition",
+   "property": "A run of the property checker that goes on for long says on stderr that it is still going and how far it has got, and its answer on stdout is the same with or without those lines.",
+   "covers": [
+    "skills/100x/assets/property-checker.mjs",
+    "test/property-checker-strength.test.mjs"
+   ],
+   "coversHash": "0351b0d24385b299",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"a long run says on stderr|a long run says it is alive once a second\" test/property-checker-strength.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/checker-progress.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T03:57:19Z",
+   "commit": "3842333",
+   "ranHash": "0351b0d24385b299",
+   "red": {
+    "file": "verify/red/checker-progress.txt",
+    "defect": "skills/100x/assets/property-checker.mjs:153 condition: !PROGRESS_SECONDS becomes true",
+    "digest": "f3fb779a13d07440",
+    "exit": "1",
+    "failLine": "FAIL  checker-progress. a planted defect made the check fail at skills/100x/assets/property-checker.mjs:153: condition: !PROGRESS_SECONDS becomes true (exit 1)",
+    "failing": [
+     "a long run says on stderr that it is still going, and the answer on stdout is the same with or without those lines",
+     "a long run says it is alive once a second and not at every look at the clock"
+    ]
+   },
+   "mutation": {
+    "killed": 6,
+    "survived": 2,
+    "invalid": 0,
+    "planted": 8,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 6,
+    "scoreRan": 8,
+    "pct": 75,
+    "togetherWith": null,
+    "files": [
+     "skills/100x/assets/property-checker.mjs (lines 149 to 158)"
+    ]
+   }
+  },
+  {
+   "id": "mutate-edits",
+   "kind": "invariant",
+   "property": "Every defect that mutate plants is one edit made in code and never in a string, a comment, a regular expression or template text. Applying it replaces one span and nothing else, and the same seed picks the same defects in the order they appear.",
+   "covers": [
+    "lib/mutate.mjs",
+    "test/mutate.test.mjs"
+   ],
+   "coversHash": "79241346f6a13863",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"the tokenizer leaves|every kind of edit is a defect|a line of code that an edit changes|apply replaces one span|edits are found at the edges|a comment that never ends\" test/mutate.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/mutate-edits.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T05:14:00Z",
+   "commit": "41131bc",
+   "ranHash": "79241346f6a13863",
+   "red": {
+    "file": "verify/red/mutate-edits.txt",
+    "defect": "lib/mutate.mjs:50 word: '-' becomes 'ident'",
+    "digest": "157f8f5b723e43a3",
+    "exit": "1",
+    "failLine": "FAIL  mutate-edits. a planted defect made the check fail at lib/mutate.mjs:50: word: '-' becomes 'ident' (exit 1)",
+    "failing": [
+     "the tokenizer leaves a regular expression alone after the head of an if, while, for or with and after every operator, and a template whole around a ${} that holds a brace, a backtick, a string or a comment, and ends on code that is cut short"
+    ]
+   },
+   "mutation": {
+    "killed": 105,
+    "survived": 5,
+    "invalid": 0,
+    "planted": 110,
+    "possible": 368,
+    "seed": "1",
+    "scoreKilled": 105,
+    "scoreRan": 110,
+    "pct": 95.5,
+    "togetherWith": null,
+    "files": [
+     "lib/mutate.mjs (lines 50 to 151)"
+    ]
+   }
+  },
+  {
+   "id": "mutate-report",
+   "kind": "postcondition",
+   "property": "The report of mutate gives its next step once and only when a defect survived. Its score line says how many of the caught defects only ran out of time and what the score is without them, and a kept folder of copies is named once. Its progress line says how many defects ran and how many are alive, about every five seconds, and says nothing for --json.",
+   "covers": [
+    "lib/mutate.mjs",
+    "test/mutate.test.mjs"
+   ],
+   "coversHash": "79241346f6a13863",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"a report with no survivor|the progress line says\" test/mutate.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/mutate-report.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T05:14:01Z",
+   "commit": "41131bc",
+   "ranHash": "79241346f6a13863",
+   "red": {
+    "file": "verify/red/mutate-report.txt",
+    "defect": "lib/mutate.mjs:600 condition: replaced becomes true",
+    "digest": "dc40914d09b905c4",
+    "exit": "1",
+    "failLine": "FAIL  mutate-report. a planted defect made the check fail at lib/mutate.mjs:600: condition: replaced becomes true (exit 1)",
+    "failing": [
+     "a report with no survivor has no next step to give, and one that holds several runs says it once at the end"
+    ]
+   },
+   "mutation": {
+    "killed": 6,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 6,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 6,
+    "scoreRan": 6,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "lib/mutate.mjs (lines 600 to 602)"
+    ]
+   }
+  },
+  {
+   "id": "mutate-edits-file",
+   "kind": "precondition",
+   "property": "A list of edits written by hand is run only when each edit names a covered file and a text that is in it once. Every fault is said in a sentence of the tool's own words, and never in the words of the parser.",
+   "covers": [
+    "lib/mutate.mjs",
+    "test/mutate.test.mjs"
+   ],
+   "coversHash": "79241346f6a13863",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"a list of edits written by hand is read\" test/mutate.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/mutate-edits-file.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T05:14:02Z",
+   "commit": "41131bc",
+   "ranHash": "79241346f6a13863",
+   "red": {
+    "file": "verify/red/mutate-edits-file.txt",
+    "defect": "lib/mutate.mjs:327 word: 'utf8' becomes 'EISDIR'",
+    "digest": "f51dbf9d5891f947",
+    "exit": "1",
+    "failLine": "FAIL  mutate-edits-file. a planted defect made the check fail at lib/mutate.mjs:327: word: 'utf8' becomes 'EISDIR' (exit 1)",
+    "failing": [
+     "a list of edits written by hand is read with a sentence for each fault in it"
+    ]
+   },
+   "mutation": {
+    "killed": 40,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 40,
+    "possible": 78,
+    "seed": "1",
+    "scoreKilled": 40,
+    "scoreRan": 40,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "lib/mutate.mjs (lines 320 to 350)"
+    ]
+   }
+  },
+  {
+   "id": "mutate-options",
+   "kind": "precondition",
+   "property": "mutate refuses a number that is out of range and a line range that is backwards, with a sentence that says what it was given, and a call that is refused writes nothing and runs nothing.",
+   "covers": [
+    "lib/mutate.mjs",
+    "test/mutate.test.mjs"
+   ],
+   "coversHash": "79241346f6a13863",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"it refuses to measure when the check is red|readOptions takes the least value\" test/mutate.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/mutate-options.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T05:14:03Z",
+   "commit": "41131bc",
+   "ranHash": "79241346f6a13863",
+   "red": {
+    "file": "verify/red/mutate-options.txt",
+    "defect": "lib/mutate.mjs:21 number: 300 becomes 301",
+    "digest": "0a598ccc84a60de0",
+    "exit": "1",
+    "failLine": "FAIL  mutate-options. a planted defect made the check fail at lib/mutate.mjs:21: number: 300 becomes 301 (exit 1)",
+    "failing": [
+     "readOptions takes the least value of each number, refuses one below it with the name of the option, and a percent from 0 to 100"
+    ]
+   },
+   "mutation": {
+    "killed": 69,
+    "survived": 4,
+    "invalid": 0,
+    "planted": 73,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 69,
+    "scoreRan": 73,
+    "pct": 94.5,
+    "togetherWith": null,
+    "files": [
+     "lib/mutate.mjs (lines 20 to 45)"
+    ]
+   }
+  },
+  {
+   "id": "mutate-measures",
+   "kind": "invariant",
+   "property": "mutate plants each edit in a copy, counts what the check noticed and lists what it did not. A defect that never ends is stopped with everything it started, and the project, the temp folder and the process list are left as they were.",
+   "covers": [
+    "lib/mutate.mjs",
+    "test/mutate.test.mjs"
+   ],
+   "coversHash": "79241346f6a13863",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"it plants every edit it can make|a defect that never ends is stopped|a list of edits for any file runs each one|a run that is interrupted|a measure that cannot be made\" test/mutate.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/mutate-measures.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T05:14:10Z",
+   "commit": "41131bc",
+   "ranHash": "79241346f6a13863",
+   "red": {
+    "file": "verify/red/mutate-measures.txt",
+    "defect": "lib/mutate.mjs:523 compare: === becomes !==",
+    "digest": "9bb8bf18069b4176",
+    "exit": "1",
+    "failLine": "FAIL  mutate-measures. a planted defect made the check fail at lib/mutate.mjs:523: compare: === becomes !== (exit 1)",
+    "failing": [
+     "it plants every edit it can make, counts what the check noticed, lists what it did not, and leaves the project as it was",
+     "a defect that never ends is stopped with everything it started, and no file or process is left behind",
+     "a list of edits for any file runs each one: a changed rule is killed, a harmless one survives, and one that breaks the syntax is not run"
+    ]
+   },
+   "mutation": {
+    "killed": 18,
+    "survived": 12,
+    "invalid": 0,
+    "planted": 30,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 18,
+    "scoreRan": 30,
+    "pct": 60,
+    "togetherWith": null,
+    "files": [
+     "lib/mutate.mjs (lines 520 to 541)"
+    ]
+   }
+  },
+  {
+   "id": "ledger-states",
+   "kind": "state",
+   "property": "A property is unchecked until it runs, unproven until it has failed once, and holds only then. It goes stale when covered code changes until a fresh green run and a written note, and it is broken when the last run failed or an exhaustive claim meets a bounded run.",
+   "covers": [
+    "lib/verify.mjs",
+    "test/verify.test.mjs"
+   ],
+   "coversHash": "932987ab9af77b66",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"a property is unchecked until it runs|a change to covered code makes the property stale|a failing check is broken|amend needs evidence|code with no rule starts the procedure|a waiver is named in the report|a row that is wrong is refused|what a run means is the same everywhere\" test/verify.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/ledger-states.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T09:29:46Z",
+   "commit": "5f8b34f",
+   "ranHash": "932987ab9af77b66",
+   "red": {
+    "file": "verify/red/ledger-states.txt",
+    "defect": "lib/verify.mjs:122 word: 'waived' becomes 'unchecked'",
+    "digest": "c7f11a8ee27ec6de",
+    "exit": "1",
+    "failLine": "FAIL  ledger-states. a planted defect made the check fail at lib/verify.mjs:122: word: 'waived' becomes 'unchecked' (exit 1)",
+    "failing": [
+     "a row that is wrong is refused in a sentence that says what to do, and a run, a sync and a waiver leave the record they should"
+    ]
+   },
+   "mutation": {
+    "killed": 15,
+    "survived": 1,
+    "invalid": 0,
+    "planted": 16,
+    "possible": 334,
+    "seed": "1",
+    "scoreKilled": 15,
+    "scoreRan": 16,
+    "pct": 93.8,
+    "togetherWith": null,
+    "files": [
+     "lib/verify.mjs (lines 121 to 222)"
+    ]
+   }
+  },
+  {
+   "id": "red-proof",
+   "kind": "invariant",
+   "property": "A failing run that mutate made counts for a row only for the command and the output it was made with. One typed by hand still counts and is named, and a run counts as passing only when it exits 0 and prints no FAIL line.",
+   "covers": [
+    "lib/verify.mjs",
+    "test/mutate.test.mjs"
+   ],
+   "coversHash": "8f3449ff85a106ed",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"a failing run the tool made is tied|a failing run is a header and a body\" test/mutate.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/red-proof.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T09:29:59Z",
+   "commit": "5f8b34f",
+   "ranHash": "8f3449ff85a106ed",
+   "red": {
+    "file": "verify/red/red-proof.txt",
+    "defect": "lib/verify.mjs:85 arithmetic: + becomes -",
+    "digest": "ac576bdea57bb2da",
+    "exit": "1",
+    "failLine": "FAIL  red-proof. a planted defect made the check fail at lib/verify.mjs:85: arithmetic: + becomes - (exit 1)",
+    "failing": [
+     "a failing run the tool made is tied to the row command and to a digest, and one typed by hand still counts but is named",
+     "a failing run is a header and a body, the digest covers the body, and a run counts as passing only when it exits 0 with no FAIL line"
+    ]
+   },
+   "mutation": {
+    "killed": 20,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 20,
+    "possible": 148,
+    "seed": "1",
+    "scoreKilled": 20,
+    "scoreRan": 20,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "lib/verify.mjs (lines 79 to 120)"
+    ]
+   }
+  },
+  {
+   "id": "mutate-all-groups",
+   "kind": "invariant",
+   "property": "mutate --all runs one command once for all the properties that share it, the code they cover and the level, and leaves out a waived property and one with no command.",
+   "covers": [
+    "lib/mutate-all.mjs",
+    "test/mutate-all.test.mjs"
+   ],
+   "coversHash": "e659c3a1cc2aa8ff",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"properties with the same command\" test/mutate-all.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/mutate-all-groups.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-02T09:34:39Z",
+   "commit": "c77564c",
+   "ranHash": "e659c3a1cc2aa8ff",
+   "red": {
+    "file": "verify/red/mutate-all-groups.txt",
+    "defect": "lib/mutate-all.mjs:24 condition: row.kind === 'waived' || !String(row.command ?? '').trim() becomes true",
+    "digest": "cc45e16e66d31a74",
+    "exit": "1",
+    "failLine": "FAIL  mutate-all-groups. a planted defect made the check fail at lib/mutate-all.mjs:24: condition: row.kind === 'waived' || !String(row.command ?? '').trim() becomes true (exit 1)",
+    "failing": [
+     "properties with the same command, the same covered code and the same level are one run, whatever order the code is listed in, and a waived property or one with no command is left out"
+    ]
+   },
+   "mutation": {
+    "killed": 8,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 8,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 8,
+    "scoreRan": 8,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "lib/mutate-all.mjs (lines 17 to 31)"
+    ]
+   }
+  },
+  {
+   "id": "engine-drift",
+   "kind": "postcondition",
+   "property": "verify status names each check file that carries an older engine than the skill ships, with the rows that use it, says nothing when every check file is current, and never turns a holding property red.",
+   "covers": [
+    "lib/engine-drift.mjs",
+    "test/engine-drift.test.mjs"
+   ],
+   "coversHash": "61c0a2bf9301ab15",
+   "command": "X100_FAST=1 node --test test/engine-drift.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/engine-drift.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T04:01:38Z",
+   "commit": "3842333",
+   "ranHash": "61c0a2bf9301ab15",
+   "red": {
+    "file": "verify/red/engine-drift.txt",
+    "defect": "lib/engine-drift.mjs:20 number: 2 becomes 3",
+    "digest": "904632c7c955cdd2",
+    "exit": "1",
+    "failLine": "FAIL  engine-drift. a planted defect made the check fail at lib/engine-drift.mjs:20: number: 2 becomes 3 (exit 1)",
+    "failing": [
+     "a check file of exactly two megabytes is read and one byte more is not, and a word that cannot name a script of the project is left alone"
+    ]
+   },
+   "mutation": {
+    "killed": 39,
+    "survived": 1,
+    "invalid": 0,
+    "planted": 40,
+    "possible": 81,
+    "seed": "1",
+    "scoreKilled": 39,
+    "scoreRan": 40,
+    "pct": 97.5,
+    "togetherWith": null,
+    "files": [
+     "lib/engine-drift.mjs"
+    ]
+   }
+  },
+  {
+   "id": "verify-help",
+   "kind": "invariant",
+   "property": "The help of 100x verify shows its examples on the first screen, and each example uses only a command and options that the usage lines name. A second word after the property of a command that takes one is refused with a sentence that says which word, and nothing runs.",
+   "covers": [
+    "lib/commands/verify.mjs",
+    "test/mutate.test.mjs"
+   ],
+   "coversHash": "db2594a852ec08c8",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"the help of 100x verify shows its examples|it refuses to measure when the check is red\" test/mutate.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/verify-help.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T07:28:45Z",
+   "commit": "2009bb8",
+   "ranHash": "db2594a852ec08c8",
+   "red": {
+    "file": "verify/red/verify-help.txt",
+    "defect": "lib/commands/verify.mjs:108 word: 'boolean' becomes 'replace-red'",
+    "digest": "a0a7a71627dc1b46",
+    "exit": "1",
+    "failLine": "FAIL  verify-help. a planted defect made the check fail at lib/commands/verify.mjs:108: word: 'boolean' becomes 'replace-red' (exit 1)",
+    "failing": [
+     "it refuses to measure when the check is red as it is, and when it is asked for what it cannot do, and writes nothing"
+    ]
+   },
+   "mutation": {
+    "killed": 20,
+    "survived": 3,
+    "invalid": 0,
+    "planted": 23,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 20,
+    "scoreRan": 23,
+    "pct": 87,
+    "togetherWith": null,
+    "files": [
+     "lib/commands/verify.mjs (lines 108 to 115)"
+    ]
+   }
+  },
+  {
+   "id": "checker-endless",
+   "kind": "precondition",
+   "property": "When the whole guard of a step is deleted, the property checker ends at once with the value that got through, because the states that exist only after a forbidden step are followed up to MAX_OFF_MODEL, and the run says that it was bounded.",
+   "covers": [
+    "skills/100x/assets/property-checker.mjs",
+    "test/property-checker-strength.test.mjs"
+   ],
+   "coversHash": "0351b0d24385b299",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"issue 26 the literal way|the search counts a state once|a step the model forbids and the code accepts opens states\" test/property-checker-strength.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/checker-endless.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T04:02:23Z",
+   "commit": "3842333",
+   "ranHash": "0351b0d24385b299",
+   "red": {
+    "file": "verify/red/checker-endless.txt",
+    "defect": "skills/100x/assets/property-checker.mjs:216 condition: known !== undefined becomes false",
+    "digest": "14b6ba5ee3702c5e",
+    "exit": "1",
+    "failLine": "FAIL  checker-endless. a planted defect made the check fail at skills/100x/assets/property-checker.mjs:216: condition: known !== undefined becomes false (exit 1)",
+    "failing": [
+     "the search counts a state once however many paths reach it, stops at each limit and says which, and shows the first path it found to a failure"
+    ]
+   },
+   "mutation": {
+    "killed": 28,
+    "survived": 2,
+    "invalid": 0,
+    "planted": 30,
+    "possible": 35,
+    "seed": "1",
+    "scoreKilled": 28,
+    "scoreRan": 30,
+    "pct": 93.3,
+    "togetherWith": null,
+    "files": [
+     "skills/100x/assets/property-checker.mjs (lines 213 to 232)"
+    ]
+   }
+  },
+  {
+   "id": "mutate-all-refusals",
+   "kind": "precondition",
+   "property": "mutate --all takes no property and none of the options that name one place, and says so when the ledger holds nothing to measure.",
+   "covers": [
+    "lib/mutate-all.mjs",
+    "lib/commands/verify.mjs",
+    "test/mutate-all.test.mjs"
+   ],
+   "coversHash": "404e3b4339f80804",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"--all takes no property\" test/mutate-all.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/mutate-all-refusals.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T07:29:06Z",
+   "commit": "2009bb8",
+   "ranHash": "404e3b4339f80804",
+   "red": {
+    "file": "verify/red/mutate-all-refusals.txt",
+    "defect": "lib/mutate-all.mjs:129 condition: rest.length || values.file?.length || values.lines !== undefined || values.edits || values.keep becomes true",
+    "digest": "ffa453e4ca22fa5b",
+    "exit": "1",
+    "failLine": "FAIL  mutate-all-refusals. a planted defect made the check fail at lib/mutate-all.mjs:129: condition: rest.length || values.file?.length || values.lines !== undefined || values.edits || values.keep becomes true (exit 1)",
+    "failing": [
+     "--all takes no property and none of the options that name one place, and a ledger with nothing to measure is said so"
+    ]
+   },
+   "mutation": {
+    "killed": 14,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 14,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 14,
+    "scoreRan": 14,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "lib/mutate-all.mjs (lines 128 to 131)"
+    ]
+   }
+  },
+  {
+   "id": "checker-model-errors",
+   "kind": "precondition",
+   "property": "A function of the model that throws never crashes the property checker: in a postcondition or an invariant it fails that check with the error, and in the definition of the model (init, params, pre, terminal, a liveness test) it stops the run with exit 2 and says where. A limit set in the environment that is not a number stops the run with the name of the limit and what it was given, and never turns into no limit.",
+   "covers": [
+    "skills/100x/assets/property-checker.mjs",
+    "test/property-checker-strength.test.mjs"
+   ],
+   "coversHash": "0351b0d24385b299",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"a function of the model that throws|a limit that is not a whole number\" test/property-checker-strength.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/checker-model-errors.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T04:02:41Z",
+   "commit": "3842333",
+   "ranHash": "0351b0d24385b299",
+   "red": {
+    "file": "verify/red/checker-model-errors.txt",
+    "defect": "skills/100x/assets/property-checker.mjs:156 boolean: true becomes false",
+    "digest": "b0df1b5aa3682162",
+    "exit": "1",
+    "failLine": "FAIL  checker-model-errors. a planted defect made the check fail at skills/100x/assets/property-checker.mjs:156: boolean: true becomes false (exit 1)",
+    "failing": [
+     "a limit that is not a whole number stops the run with its name and what was given, and a value that is allowed still works"
+    ]
+   },
+   "mutation": {
+    "killed": 184,
+    "survived": 193,
+    "invalid": 0,
+    "planted": 377,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 184,
+    "scoreRan": 377,
+    "pct": 48.8,
+    "togetherWith": null,
+    "files": [
+     "skills/100x/assets/property-checker.mjs (lines 150 to 365)"
+    ]
+   }
+  },
+  {
+   "id": "mutate-copies",
+   "kind": "postcondition",
+   "property": "The copy that mutate plants a defect in holds the files git lists, with node_modules linked. A check that is green in the project and red in the copy is refused with the files that git ignores and the copy lacks. With --keep the copies stay and the folder is named in the report, in the JSON and in a refusal. Without --keep nothing is named and nothing is left.",
+   "covers": [
+    "lib/mutate.mjs",
+    "lib/commands/verify.mjs",
+    "test/mutate.test.mjs"
+   ],
+   "coversHash": "356682ce61105dd4",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"a check that is green in the project and red in the copy|--keep names the folder\" test/mutate.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/mutate-copies.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T07:29:16Z",
+   "commit": "2009bb8",
+   "ranHash": "356682ce61105dd4",
+   "red": {
+    "file": "verify/red/mutate-copies.txt",
+    "defect": "lib/mutate.mjs:395 word: 'git' becomes '--others'",
+    "digest": "a38a769464512b80",
+    "exit": "1",
+    "failLine": "FAIL  mutate-copies. a planted defect made the check fail at lib/mutate.mjs:395: word: 'git' becomes '--others' (exit 1)",
+    "failing": [
+     "a check that is green in the project and red in the copy is refused with the files that git ignores and the copy lacks, and not with advice that goes in a circle"
+    ]
+   },
+   "mutation": {
+    "killed": 35,
+    "survived": 5,
+    "invalid": 0,
+    "planted": 40,
+    "possible": 68,
+    "seed": "1",
+    "scoreKilled": 35,
+    "scoreRan": 40,
+    "pct": 87.5,
+    "togetherWith": null,
+    "files": [
+     "lib/mutate.mjs (lines 392 to 403)"
+    ]
+   }
+  },
+  {
+   "id": "mutate-all-floor",
+   "kind": "invariant",
+   "property": "A defect that only made the check run out of time counts as caught and is counted beside the score. mutate --all lists a check by the score without those, shows both where they differ, and --min goes by the lower one, so a check cannot meet a floor by hanging. A check that is red as it stands asks for work with no floor.",
+   "covers": [
+    "lib/mutate-all.mjs",
+    "lib/mutate.mjs",
+    "test/mutate-all.test.mjs",
+    "test/mutate.test.mjs"
+   ],
+   "coversHash": "7dd42ce81efe2169",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"a check that only passes because defects|a floor is missed when|a report with no survivor\" test/mutate-all.test.mjs test/mutate.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/mutate-all-floor.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T05:15:02Z",
+   "commit": "41131bc",
+   "ranHash": "7dd42ce81efe2169",
+   "red": {
+    "file": "verify/red/mutate-all-floor.txt",
+    "defect": "lib/mutate-all.mjs:50 condition: all.runs.some((run) => run.result.reason === 'red') becomes true",
+    "digest": "69f68ad813d8d1f9",
+    "exit": "1",
+    "failLine": "FAIL  mutate-all-floor. a planted defect made the check fail at lib/mutate-all.mjs:50: condition: all.runs.some((run) => run.result.reason === 'red') becomes true (exit 1)",
+    "failing": [
+     "a check that only passes because defects ran out of time is listed by the score without them, shown with both, and does not meet a floor by hanging"
+    ]
+   },
+   "mutation": {
+    "killed": 40,
+    "survived": 60,
+    "invalid": 0,
+    "planted": 100,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 40,
+    "scoreRan": 100,
+    "pct": 40,
+    "togetherWith": null,
+    "files": [
+     "lib/mutate-all.mjs (lines 45 to 100)"
+    ]
+   }
+  },
+  {
+   "id": "red-run-places",
+   "kind": "postcondition",
+   "property": "A failing run kept in verify/red names none of the places the tool puts in a check's way. The copy and the project it links node_modules from are written <project>, the folder above the copy and the system temp folder <tmp>, and the home folder ~, in every spelling the system gives them and on either output stream. A place inside another keeps its own word, a folder whose name only begins like a place is left as it is, and the rest of the output is kept word for word, so writing it again changes nothing. At most the last 200 lines and 20 KB are kept, cut after the places are written.",
+   "covers": [
+    "lib/mutate.mjs",
+    "test/mutate.test.mjs"
+   ],
+   "coversHash": "79241346f6a13863",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"names the temp folder or the home folder|is kept without the project its copy links|a long failing run is written without its places\" test/mutate.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/red-run-places.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T05:15:03Z",
+   "commit": "41131bc",
+   "ranHash": "79241346f6a13863",
+   "red": {
+    "file": "verify/red/red-run-places.txt",
+    "defect": "lib/mutate.mjs:450 logic: || becomes &&",
+    "digest": "bb8c952979367b44",
+    "exit": "1",
+    "failLine": "FAIL  red-run-places. a planted defect made the check fail at lib/mutate.mjs:450: logic: || becomes && (exit 1)",
+    "failing": [
+     "a failing run is kept without the project its copy links node_modules from or the folder above the copy, and a folder that only starts like the home folder stays as it was"
+    ]
+   },
+   "mutation": {
+    "killed": 14,
+    "survived": 1,
+    "invalid": 0,
+    "planted": 15,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 14,
+    "scoreRan": 15,
+    "pct": 93.3,
+    "togetherWith": null,
+    "files": [
+     "lib/mutate.mjs (lines 435 to 480)"
+    ]
+   }
+  },
+  {
+   "id": "ledger-history-grows",
+   "kind": "invariant",
+   "property": "verify/history.tsv only grows: status, run, sync, history, amend, waive and retire leave every line it already held as it was, so a line that is there stays there.",
+   "covers": [
+    "lib/verify.mjs",
+    "lib/commands/verify.mjs",
+    "test/ledger-laws.test.mjs"
+   ],
+   "coversHash": "d21861dfae7ca805",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"verify/history.tsv only grows\" test/ledger-laws.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/ledger-history-grows.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T09:30:07Z",
+   "commit": "5f8b34f",
+   "ranHash": "d21861dfae7ca805",
+   "red": {
+    "file": "verify/red/ledger-history-grows.txt",
+    "defect": "lib/verify.mjs:46 edit: a new line of verify/history.tsv replaces the file, so every earlier line is gone",
+    "digest": "845b7c134fe15815",
+    "exit": "1",
+    "failLine": "FAIL  ledger-history-grows. a planted defect made the check fail at lib/verify.mjs:46: edit: a new line of verify/history.tsv replaces the file, so every earlier line is gone (exit 1)",
+    "failing": [
+     "verify/history.tsv only grows: no command of 100x verify changes or removes a line it already held"
+    ]
+   },
+   "mutation": {
+    "killed": 5,
+    "survived": 2,
+    "invalid": 0,
+    "planted": 7,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 5,
+    "scoreRan": 7,
+    "pct": 71.4,
+    "togetherWith": null,
+    "files": [
+     "lib/verify.mjs (lines 41 to 47)"
+    ]
+   }
+  },
+  {
+   "id": "ledger-sync-twice",
+   "kind": "invariant",
+   "property": "A second sync of a row that holds changes no cell of verify/ledger.tsv, so syncing again is the same as having synced once.",
+   "covers": [
+    "lib/verify.mjs",
+    "lib/decisions.mjs",
+    "lib/commands/verify.mjs",
+    "test/ledger-laws.test.mjs"
+   ],
+   "coversHash": "61f2ee8c05339c0e",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"a second sync of a row that holds changes no cell\" test/ledger-laws.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/ledger-sync-twice.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T09:30:11Z",
+   "commit": "5f8b34f",
+   "ranHash": "61f2ee8c05339c0e",
+   "red": {
+    "file": "verify/red/ledger-sync-twice.txt",
+    "defect": "lib/verify.mjs:220 edit: a sync forgets the green run it rests on, so a second sync is refused",
+    "digest": "5effabe35cab3730",
+    "exit": "1",
+    "failLine": "FAIL  ledger-sync-twice. a planted defect made the check fail at lib/verify.mjs:220: edit: a sync forgets the green run it rests on, so a second sync is refused (exit 1)",
+    "failing": [
+     "a second sync of a row that holds changes no cell of the ledger"
+    ]
+   },
+   "mutation": {
+    "killed": 10,
+    "survived": 21,
+    "invalid": 0,
+    "planted": 31,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 10,
+    "scoreRan": 31,
+    "pct": 32.3,
+    "togetherWith": null,
+    "files": [
+     "lib/verify.mjs (lines 212 to 223)"
+    ]
+   }
+  },
+  {
+   "id": "ledger-status-exit",
+   "kind": "invariant",
+   "property": "100x verify status exits 0 only when every row holds or is waived: an empty ledger, and a row that is unchecked, unproven, stale or broken, each make it exit 1.",
+   "covers": [
+    "lib/commands/verify.mjs",
+    "lib/verify.mjs",
+    "test/ledger-laws.test.mjs"
+   ],
+   "coversHash": "d21861dfae7ca805",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"verify status exits 0 only when\" test/ledger-laws.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/ledger-status-exit.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T09:30:13Z",
+   "commit": "5f8b34f",
+   "ranHash": "d21861dfae7ca805",
+   "red": {
+    "file": "verify/red/ledger-status-exit.txt",
+    "defect": "lib/commands/verify.mjs:233 edit: status exits 0 whatever the rows say",
+    "digest": "e14ba9fb630ed1dc",
+    "exit": "1",
+    "failLine": "FAIL  ledger-status-exit. a planted defect made the check fail at lib/commands/verify.mjs:233: edit: status exits 0 whatever the rows say (exit 1)",
+    "failing": [
+     "verify status exits 0 only when every row holds or is waived, and 1 for an empty ledger and for each state that needs work"
+    ]
+   },
+   "mutation": {
+    "killed": 17,
+    "survived": 23,
+    "invalid": 0,
+    "planted": 40,
+    "possible": 80,
+    "seed": "1",
+    "scoreKilled": 17,
+    "scoreRan": 40,
+    "pct": 42.5,
+    "togetherWith": null,
+    "files": [
+     "lib/commands/verify.mjs (lines 217 to 234)"
+    ]
+   }
+  },
+  {
+   "id": "ledger-stale-by-bytes",
+   "kind": "invariant",
+   "property": "A row is stale by the bytes of the file it covers and by nothing else: touching a covered file or writing it again with the same bytes leaves the row holding, and undoing an edit makes it hold again.",
+   "covers": [
+    "lib/verify.mjs",
+    "test/ledger-laws.test.mjs"
+   ],
+   "coversHash": "5b9d1bfea46a2fc9",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"a row is stale by the bytes of the code it covers\" test/ledger-laws.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/ledger-stale-by-bytes.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T09:30:20Z",
+   "commit": "5f8b34f",
+   "ranHash": "5b9d1bfea46a2fc9",
+   "red": {
+    "file": "verify/red/ledger-stale-by-bytes.txt",
+    "defect": "lib/verify.mjs:73 edit: the time a file was written is part of its hash, so touching a covered file makes the row stale",
+    "digest": "80a510faf762a49f",
+    "exit": "1",
+    "failLine": "FAIL  ledger-stale-by-bytes. a planted defect made the check fail at lib/verify.mjs:73: edit: the time a file was written is part of its hash, so touching a covered file makes the row stale (exit 1)",
+    "failing": [
+     "a row is stale by the bytes of the code it covers and by nothing else: touching a file or rewriting it the same leaves it alone, and undoing an edit restores it"
+    ]
+   },
+   "mutation": {
+    "killed": 8,
+    "survived": 13,
+    "invalid": 0,
+    "planted": 21,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 8,
+    "scoreRan": 21,
+    "pct": 38.1,
+    "togetherWith": null,
+    "files": [
+     "lib/verify.mjs (lines 56 to 75)"
+    ]
+   }
+  },
+  {
+   "id": "ledger-text-roundtrip",
+   "kind": "invariant",
+   "property": "Writing the ledger again changes nothing, whatever a row's text holds: a quote, an apostrophe, a pipe, a semicolon, an equals sign or a leading dash come back as they were on the second write, and status shows the text.",
+   "covers": [
+    "lib/verify.mjs",
+    "lib/decisions.mjs",
+    "test/ledger-laws.test.mjs"
+   ],
+   "coversHash": "55d0223fe8beb6c3",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"the ledger is written back as it was read\" test/ledger-laws.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/ledger-text-roundtrip.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T09:30:23Z",
+   "commit": "5f8b34f",
+   "ranHash": "55d0223fe8beb6c3",
+   "red": {
+    "file": "verify/red/ledger-text-roundtrip.txt",
+    "defect": "lib/decisions.mjs:8 edit: a cell that already starts with the guard gets another one at every write",
+    "digest": "c8f5cd0d61a06b01",
+    "exit": "1",
+    "failLine": "FAIL  ledger-text-roundtrip. a planted defect made the check fail at lib/decisions.mjs:8: edit: a cell that already starts with the guard gets another one at every write (exit 1)",
+    "failing": [
+     "the ledger is written back as it was read: a row whose text holds a quote, an apostrophe, a pipe or a leading dash is the same after every command that writes"
+    ]
+   },
+   "mutation": {
+    "killed": 5,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 5,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 5,
+    "scoreRan": 5,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "lib/verify.mjs (lines 28 to 40)"
+    ]
+   }
+  },
+  {
+   "id": "checker-verdicts",
+   "kind": "postcondition",
+   "property": "The property checker's verdicts say what the search found and no more: a state with no step is a deadlock unless the model names it a stopping point, a step is called impossible only when every state was visited, the liveness check follows a step the code accepts against the model, every refusal counts as a case, and a model whose first state is a number or some text is explored.",
+   "covers": [
+    "skills/100x/assets/property-checker.mjs",
+    "test/property-checker-strength.test.mjs"
+   ],
+   "coversHash": "0351b0d24385b299",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"a model with no terminal|a step that was not reached in a bounded search|liveness follows a step that the code accepts|a model whose first state is a number|a refusal that hands the state back is counted\" test/property-checker-strength.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/checker-verdicts.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T04:04:41Z",
+   "commit": "3842333",
+   "ranHash": "0351b0d24385b299",
+   "red": {
+    "file": "verify/red/checker-verdicts.txt",
+    "defect": "skills/100x/assets/property-checker.mjs:414 edit: the liveness graph loses the steps that the code accepts against the model",
+    "digest": "8991015a19a9ecaa",
+    "exit": "1",
+    "failLine": "FAIL  checker-verdicts. a planted defect made the check fail at skills/100x/assets/property-checker.mjs:414: edit: the liveness graph loses the steps that the code accepts against the model (exit 1)",
+    "failing": [
+     "liveness follows a step that the code accepts against the model, so it can lead a run to a state it cannot leave, or back to a state it was in"
+    ]
+   },
+   "mutation": {
+    "killed": 6,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 6,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 6,
+    "scoreRan": 6,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "skills/100x/assets/property-checker.mjs"
+    ]
+   }
+  },
+  {
+   "id": "mutate-limit",
+   "kind": "postcondition",
+   "property": "mutate gives each planted defect three times the unmodified run plus five seconds, from 10 to 600, or the seconds that --timeout says, so a slow run is not counted as a caught defect for want of time.",
+   "covers": [
+    "lib/mutate.mjs",
+    "test/mutate.test.mjs"
+   ],
+   "coversHash": "79241346f6a13863",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"the default limit of a defect\" test/mutate.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/mutate-limit.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T05:15:30Z",
+   "commit": "41131bc",
+   "ranHash": "79241346f6a13863",
+   "red": {
+    "file": "verify/red/mutate-limit.txt",
+    "defect": "lib/mutate.mjs:504 edit: the limit is a third of the unmodified run plus five seconds, and a slow defect is stopped early and counted as caught",
+    "digest": "675049ddd1d46a00",
+    "exit": "1",
+    "failLine": "FAIL  mutate-limit. a planted defect made the check fail at lib/mutate.mjs:504: edit: the limit is a third of the unmodified run plus five seconds, and a slow defect is stopped early and counted as caught (exit 1)",
+    "failing": [
+     "the default limit of a defect is three times the unmodified run plus five seconds, from 10 to 600, and --timeout replaces it"
+    ]
+   },
+   "mutation": {
+    "killed": 4,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 4,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 4,
+    "scoreRan": 4,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "lib/mutate.mjs"
+    ]
+   }
+  },
+  {
+   "id": "closing-light",
+   "kind": "invariant",
+   "property": "The light at the end of a run is green exactly when the verdict is ship, a judge looked and did not refuse, no check failed or is missing, no screen broke and the run is not a mockup. It is red exactly when the verdict is dud, a check failed, a judge said no or a screen broke, and yellow in every other case, a verdict that is not ship, fine or dud included, so a run that has not earned green never gets it. A green or a plain called-fine light that a judge gave who was the builder's own model, or that a solo run got, says self-judged, and no other light does",
+   "covers": [
+    "lib/closing-line.mjs",
+    "lib/lineup.mjs",
+    "lib/look-first.mjs",
+    "verify/closing-line.check.mjs"
+   ],
+   "coversHash": "78419bc633cb6e37",
+   "command": "node verify/closing-line.check.mjs light",
+   "level": "sampled",
+   "redPath": "verify/red/closing-light.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T04:04:46Z",
+   "commit": "3842333",
+   "ranHash": "78419bc633cb6e37",
+   "red": {
+    "file": "verify/red/closing-light.txt",
+    "defect": "lib/closing-line.mjs:50 compare: === becomes !==",
+    "digest": "d6dc01a00d8567ef",
+    "exit": "1",
+    "failLine": "FAIL  closing-light. a planted defect made the check fail at lib/closing-line.mjs:50: compare: === becomes !== (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 62,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 62,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 62,
+    "scoreRan": 62,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "lib/closing-line.mjs (lines 47 to 59)"
+    ]
+   }
+  },
+  {
+   "id": "closing-shape",
+   "kind": "invariant",
+   "property": "Whatever the run, the lineup, the helper ledger and the model names hold, the closing line is one line under 200 characters as a reader counts them (an emoji is one), with no control code, starts with its mode, ends with its one light, shows the agent's lineup as written cut at 100 characters and never through the middle of an emoji, and never shows a lineup that holds a light in any dash or behind a hidden mark, a whole line or only dots",
+   "covers": [
+    "lib/closing-line.mjs",
+    "lib/lineup.mjs",
+    "lib/look-first.mjs",
+    "verify/closing-line.check.mjs"
+   ],
+   "coversHash": "78419bc633cb6e37",
+   "command": "node verify/closing-line.check.mjs shape",
+   "level": "sampled",
+   "redPath": "verify/red/closing-shape.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T04:04:49Z",
+   "commit": "3842333",
+   "ranHash": "78419bc633cb6e37",
+   "red": {
+    "file": "verify/red/closing-shape.txt",
+    "defect": "lib/lineup.mjs:10 word: 'u' becomes 'string'",
+    "digest": "7a61331cc49f1cd6",
+    "exit": "1",
+    "failLine": "FAIL  closing-shape. a planted defect made the check fail at lib/lineup.mjs:10: word: 'u' becomes 'string' (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 15,
+    "survived": 21,
+    "invalid": 0,
+    "planted": 36,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 15,
+    "scoreRan": 36,
+    "pct": 41.7,
+    "togetherWith": null,
+    "files": [
+     "lib/lineup.mjs (lines 1 to 56)"
+    ]
+   }
+  },
+  {
+   "id": "closing-solo",
+   "kind": "invariant",
+   "property": "The words 100x writes for a solo run say single agent enforced and name no helper and no helper model from the ledger, and a solo run that earns a green light says it judged itself",
+   "covers": [
+    "lib/closing-line.mjs",
+    "lib/lineup.mjs",
+    "lib/look-first.mjs",
+    "verify/closing-line.check.mjs"
+   ],
+   "coversHash": "78419bc633cb6e37",
+   "command": "node verify/closing-line.check.mjs solo",
+   "level": "sampled",
+   "redPath": "verify/red/closing-solo.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T04:04:52Z",
+   "commit": "3842333",
+   "ranHash": "78419bc633cb6e37",
+   "red": {
+    "file": "verify/red/closing-solo.txt",
+    "defect": "lib/closing-line.mjs:17 word: '100x-solo' becomes '100x-mockup'",
+    "digest": "7e6355bb71b3b5ef",
+    "exit": "1",
+    "failLine": "FAIL  closing-solo. a planted defect made the check fail at lib/closing-line.mjs:17: word: '100x-solo' becomes '100x-mockup' (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 77,
+    "survived": 98,
+    "invalid": 0,
+    "planted": 175,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 77,
+    "scoreRan": 175,
+    "pct": 44,
+    "togetherWith": null,
+    "files": [
+     "lib/closing-line.mjs (lines 17 to 66)"
+    ]
+   }
+  },
+  {
+   "id": "closing-pure",
+   "kind": "invariant",
+   "property": "Building the closing line leaves the run and the facts as they were, gives the same line when asked twice, and gives the same line when the run's keys come in another order",
+   "covers": [
+    "lib/closing-line.mjs",
+    "lib/lineup.mjs",
+    "lib/look-first.mjs",
+    "verify/closing-line.check.mjs"
+   ],
+   "coversHash": "78419bc633cb6e37",
+   "command": "node verify/closing-line.check.mjs pure",
+   "level": "sampled",
+   "redPath": "verify/red/closing-pure.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T04:04:55Z",
+   "commit": "3842333",
+   "ranHash": "78419bc633cb6e37",
+   "red": {
+    "file": "verify/red/closing-pure.txt",
+    "defect": "lib/closing-line.mjs:63 edit: sorts the helper list it was given, in place",
+    "digest": "5ab8e808c27a4702",
+    "exit": "1",
+    "failLine": "FAIL  closing-pure. a planted defect made the check fail at lib/closing-line.mjs:63: edit: sorts the helper list it was given, in place (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 4,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 4,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 4,
+    "scoreRan": 4,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "lib/closing-line.mjs"
+    ]
+   }
+  },
+  {
+   "id": "closing-words",
+   "kind": "postcondition",
+   "property": "The words between the mode and the light are the agent's lineup when it is usable, and otherwise exactly what 100x recorded: single agent enforced for a solo run, one agent with no judge for a mockup, no helpers or the count of helper runs for the rest, then the judge and helper models with their run counts cut at 100 characters, or that no model was recorded. A model name that holds a light word shows as unnamed model. A cut ends in the ellipsis with no full stop after it. A mockup names no helper and no judge",
+   "covers": [
+    "lib/closing-line.mjs",
+    "lib/lineup.mjs",
+    "lib/look-first.mjs",
+    "verify/closing-line.check.mjs"
+   ],
+   "coversHash": "78419bc633cb6e37",
+   "command": "node verify/closing-line.check.mjs words",
+   "level": "sampled",
+   "redPath": "verify/red/closing-words.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T04:05:00Z",
+   "commit": "3842333",
+   "ranHash": "78419bc633cb6e37",
+   "red": {
+    "file": "verify/red/closing-words.txt",
+    "defect": "lib/closing-line.mjs:17 word: '100x-solo' becomes '100x-mockup'",
+    "digest": "826692bd0e17f03e",
+    "exit": "1",
+    "failLine": "FAIL  closing-words. a planted defect made the check fail at lib/closing-line.mjs:17: word: '100x-solo' becomes '100x-mockup' (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 114,
+    "survived": 61,
+    "invalid": 0,
+    "planted": 175,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 114,
+    "scoreRan": 175,
+    "pct": 65.1,
+    "togetherWith": null,
+    "files": [
+     "lib/closing-line.mjs (lines 17 to 66)"
+    ]
+   }
+  },
+  {
+   "id": "closing-last",
+   "kind": "postcondition",
+   "property": "The closing line is the last line that 100x finish prints, after the pointer to the report, the warnings and the reminders, with --json printing the run and nothing after it, and finish --check warns when no lineup is written and stops warning once one is",
+   "covers": [
+    "lib/commands/finish.mjs",
+    "test/closing-line.test.mjs"
+   ],
+   "coversHash": "5b985e951343fd78",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"the last line finish prints|finish --json prints\" test/closing-line.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/closing-last.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T04:05:03Z",
+   "commit": "3842333",
+   "ranHash": "5b985e951343fd78",
+   "red": {
+    "file": "verify/red/closing-last.txt",
+    "defect": "lib/commands/finish.mjs:43 condition: values.json becomes true",
+    "digest": "c2a9a54286ac0948",
+    "exit": "1",
+    "failLine": "FAIL  closing-last. a planted defect made the check fail at lib/commands/finish.mjs:43: condition: values.json becomes true (exit 1)",
+    "failing": [
+     "the last line finish prints is the closing line, after the pointer, the warnings and the reminders"
+    ]
+   },
+   "mutation": {
+    "killed": 2,
+    "survived": 1,
+    "invalid": 0,
+    "planted": 3,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 2,
+    "scoreRan": 3,
+    "pct": 66.7,
+    "togetherWith": null,
+    "files": [
+     "lib/commands/finish.mjs (lines 43 to 49)"
+    ]
+   }
+  },
+  {
+   "id": "closing-refusal",
+   "kind": "precondition",
+   "property": "100x run set lineup refuses an empty text, one with a line break, a control code, a hidden mark or half of an emoji, one over 100 characters as a reader counts them, one that holds a light word in any dash and one that is a whole closing line, says why, and leaves the lineup it had, while a text of exactly 100 characters (100 emoji included), a number typed alone and plain words are kept as typed",
+   "covers": [
+    "lib/runfile.mjs",
+    "lib/lineup.mjs",
+    "test/closing-line.test.mjs"
+   ],
+   "coversHash": "6ccc7dc7f6d9d71a",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"run set lineup keeps the text\" test/closing-line.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/closing-refusal.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T04:05:18Z",
+   "commit": "3842333",
+   "ranHash": "6ccc7dc7f6d9d71a",
+   "red": {
+    "file": "verify/red/closing-refusal.txt",
+    "defect": "lib/lineup.mjs:4 number: 100 becomes 101",
+    "digest": "4aa0ffb0828daf2e",
+    "exit": "1",
+    "failLine": "FAIL  closing-refusal. a planted defect made the check fail at lib/lineup.mjs:4: number: 100 becomes 101 (exit 1)",
+    "failing": [
+     "run set lineup keeps the text as typed and turns away what would break the line"
+    ]
+   },
+   "mutation": {
+    "killed": 22,
+    "survived": 14,
+    "invalid": 0,
+    "planted": 36,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 22,
+    "scoreRan": 36,
+    "pct": 61.1,
+    "togetherWith": null,
+    "files": [
+     "lib/lineup.mjs (lines 1 to 56)"
+    ]
+   }
+  },
+  {
+   "id": "closing-helpers",
+   "kind": "postcondition",
+   "property": "The helper models the closing line names are those of helpers started since the run began, counted by model with the most used first, a helper with no model is counted as unnamed, a model name that holds a light word shows as unnamed model, and a damaged or missing helper ledger never stops the line: a line that is not a row is skipped and the helpers that are there still count",
+   "covers": [
+    "lib/spend.mjs",
+    "test/closing-line.test.mjs"
+   ],
+   "coversHash": "5d492623f20c59ce",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"helpers of an earlier run|damaged helper ledger|helper rows are counted\" test/closing-line.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/closing-helpers.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T04:05:32Z",
+   "commit": "3842333",
+   "ranHash": "5d492623f20c59ce",
+   "red": {
+    "file": "verify/red/closing-helpers.txt",
+    "defect": "lib/spend.mjs:20 word: 'utf8' becomes 'object'",
+    "digest": "709914b8fdc8e2a4",
+    "exit": "1",
+    "failLine": "FAIL  closing-helpers. a planted defect made the check fail at lib/spend.mjs:20: word: 'utf8' becomes 'object' (exit 1)",
+    "failing": [
+     "with no lineup written the line names only what 100x recorded, and helpers of an earlier run are not counted",
+     "a damaged helper ledger and a run with no start time still print a line",
+     "helper rows are counted from the start of the run, the most used model first, and a tie by name"
+    ]
+   },
+   "mutation": {
+    "killed": 19,
+    "survived": 11,
+    "invalid": 0,
+    "planted": 30,
+    "possible": null,
+    "seed": null,
+    "scoreKilled": 19,
+    "scoreRan": 30,
+    "pct": 63.3,
+    "togetherWith": null,
+    "files": [
+     "lib/spend.mjs (lines 17 to 60)"
+    ]
+   }
+  },
+  {
+   "id": "finish-show-reprints",
+   "kind": "postcondition",
+   "property": "100x finish --show on a finished run prints the final message again, line for line as the finish printed it except for the reminders, with the pointer to the report naming the folder the run is in now, and writes no file of the run, the report or the registry",
+   "covers": [
+    "lib/commands/finish.mjs",
+    "test/finish.test.mjs"
+   ],
+   "coversHash": "e479972b69e15488",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"finish --show says the final message again|finish --show leaves out the reminders|finish --show points at the report\" test/finish.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/finish-show-reprints.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T04:05:39Z",
+   "commit": "3842333",
+   "ranHash": "e479972b69e15488",
+   "red": {
+    "file": "verify/red/finish-show-reprints.txt",
+    "defect": "lib/commands/finish.mjs:45 word: 'finish' becomes 'boolean'",
+    "digest": "85b7b2135f046716",
+    "exit": "1",
+    "failLine": "FAIL  finish-show-reprints. a planted defect made the check fail at lib/commands/finish.mjs:45: word: 'finish' becomes 'boolean' (exit 1)",
+    "failing": [
+     "finish --show says the final message again, line for line, and writes nothing",
+     "finish --show leaves out the reminders, which were for the agent that finished and are no news the second time",
+     "finish --show points at the report of the folder the run is in now"
+    ]
+   },
+   "mutation": {
+    "killed": 5,
+    "survived": 9,
+    "invalid": 0,
+    "planted": 14,
+    "possible": 25,
+    "seed": "1",
+    "scoreKilled": 5,
+    "scoreRan": 14,
+    "pct": 35.7,
+    "togetherWith": null,
+    "files": [
+     "lib/commands/finish.mjs (lines 26 to 56)"
+    ]
+   }
+  },
+  {
+   "id": "finish-show-refuses",
+   "kind": "precondition",
+   "property": "100x finish --show prints nothing and exits 1 when the run is not finished, when finished.json names another run, and when it is given --check or --json, and it never closes a run",
+   "covers": [
+    "lib/commands/finish.mjs",
+    "test/finish.test.mjs"
+   ],
+   "coversHash": "e479972b69e15488",
+   "command": "X100_FAST=1 node --test --test-name-pattern=\"finish --show has nothing to say\" test/finish.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/finish-show-refuses.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T04:05:50Z",
+   "commit": "3842333",
+   "ranHash": "e479972b69e15488",
+   "red": {
+    "file": "verify/red/finish-show-refuses.txt",
+    "defect": "lib/commands/finish.mjs:38 condition: !marker || !run?.id || marker.runId !== run.id becomes false",
+    "digest": "2786242be9c44767",
+    "exit": "1",
+    "failLine": "FAIL  finish-show-refuses. a planted defect made the check fail at lib/commands/finish.mjs:38: condition: !marker || !run?.id || marker.runId !== run.id becomes false (exit 1)",
+    "failing": [
+     "finish --show has nothing to say about a run that is not finished, and takes no other flag"
+    ]
+   },
+   "mutation": {
+    "killed": 14,
+    "survived": 0,
+    "invalid": 0,
+    "planted": 14,
+    "possible": 25,
+    "seed": "1",
+    "scoreKilled": 14,
+    "scoreRan": 14,
+    "pct": 100,
+    "togetherWith": null,
+    "files": [
+     "lib/commands/finish.mjs (lines 35 to 56)"
+    ]
+   }
+  },
+  {
+   "id": "round-one-entry-per-slot",
+   "kind": "invariant",
+   "property": "rounds.json never holds two entries for one slot. Findings written to after a round closed, in the open copy or in the archive, are still that round's own until a brief starts the next one, so finish and triage close nothing a second time, and finish says that the findings were changed. What the judge writes after the next brief is a new round",
+   "covers": [
+    "lib/rounds.mjs",
+    "test/rounds-closed.test.mjs"
+   ],
+   "coversHash": "196aaeef448b43c8",
+   "command": "X100_FAST=1 node --test test/rounds-closed.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/round-one-entry-per-slot.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T04:05:57Z",
+   "commit": "3842333",
+   "ranHash": "196aaeef448b43c8",
+   "red": {
+    "file": "verify/red/round-one-entry-per-slot.txt",
+    "defect": "lib/rounds.mjs:128 logic: && becomes ||",
+    "digest": "7375f34056d8ed0a",
+    "exit": "1",
+    "failLine": "FAIL  round-one-entry-per-slot. a planted defect made the check fail at lib/rounds.mjs:128: logic: && becomes || (exit 1)",
+    "failing": [
+     "findings written to after the round closed are still that round, so it holds one entry",
+     "an edit to the open findings of a round that closed early does not mint the next round",
+     "a brief after the close starts the next round, and what the judge writes then is that round",
+     "editedAfterClose names the rounds whose findings changed, in the archive or in the open copy of the last one",
+     "finish counts a round once when its findings were written to after the close, and says so"
+    ]
+   },
+   "mutation": {
+    "killed": 13,
+    "survived": 1,
+    "invalid": 0,
+    "planted": 14,
+    "possible": 27,
+    "seed": "1",
+    "scoreKilled": 13,
+    "scoreRan": 14,
+    "pct": 92.9,
+    "togetherWith": null,
+    "files": [
+     "lib/rounds.mjs (lines 120 to 165)"
+    ]
+   }
+  },
+  {
+   "id": "table-shape",
+   "kind": "invariant",
+   "property": "Every app in the table names either a folder under the home or the shared one, and no two apps claim the same folder of their own, so --also all cannot link one app over another",
+   "covers": [
+    "lib/apps.mjs"
+   ],
+   "coversHash": "4e9e28967397acf5",
+   "command": "node --test test/harness-adaptation.test.mjs",
+   "level": "sampled",
+   "redPath": "verify/red/table-shape.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T04:06:04Z",
+   "commit": "3842333",
+   "ranHash": "4e9e28967397acf5",
+   "red": {
+    "file": "verify/red/table-shape.txt",
+    "defect": "lib/apps.mjs:35 word: 'skills' becomes 'slash'",
+    "digest": "1dc1b6a9546e06f0",
+    "exit": "1",
+    "failLine": "FAIL  table-shape. a planted defect made the check fail at lib/apps.mjs:35: word: 'skills' becomes 'slash' (exit 1)",
+    "failing": [
+     "every app in the table names a folder or the shared one, and no two own folders are the same"
+    ]
+   },
+   "mutation": {
+    "killed": 9,
+    "survived": 1,
+    "invalid": 0,
+    "planted": 10,
+    "possible": 2182,
+    "seed": "1",
+    "scoreKilled": 9,
+    "scoreRan": 10,
+    "pct": 90,
+    "togetherWith": null,
+    "files": [
+     "lib/apps.mjs"
+    ]
+   }
+  },
+  {
+   "id": "page-matches-table",
+   "kind": "postcondition",
+   "property": "After the table changes, the page in docs and the README section are what the table renders, and every count written by hand in prose matches it, so no published sentence can go stale",
+   "covers": [
+    "lib/harness-docs.mjs"
+   ],
+   "coversHash": "3ce0882224c1a664",
+   "command": "node scripts/harnesses-docs.mjs --check",
+   "level": "sampled",
+   "redPath": "verify/red/page-matches-table.txt",
+   "status": "holds",
+   "checkedAt": "2026-12-28T04:06:32Z",
+   "commit": "3842333",
+   "ranHash": "3ce0882224c1a664",
+   "red": {
+    "file": "verify/red/page-matches-table.txt",
+    "defect": "lib/harness-docs.mjs:33 arithmetic: + becomes -",
+    "digest": "e4b53181c83805a8",
+    "exit": "1",
+    "failLine": "FAIL  page-matches-table. a planted defect made the check fail at lib/harness-docs.mjs:33: arithmetic: + becomes - (exit 1)",
+    "failing": []
+   },
+   "mutation": {
+    "killed": 7,
+    "survived": 1,
+    "invalid": 0,
+    "planted": 8,
+    "possible": 310,
+    "seed": "1",
+    "scoreKilled": 7,
+    "scoreRan": 8,
+    "pct": 87.5,
+    "togetherWith": null,
+    "files": [
+     "lib/harness-docs.mjs"
+    ]
+   }
+  }
+ ]
+}

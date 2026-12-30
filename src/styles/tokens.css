@@ -1,0 +1,123 @@
+/* tokens.css — 证明墙（PROOF WALL）的唯一视觉真值。
+   每一项后面的一句话是「为什么」；组件里不允许出现裸色值 / 裸时长。
+   Tailwind v4 @theme：这些键会生成为工具类（bg-paper-50 / text-ink / font-display …）。 */
+
+@theme {
+  /* —— 色彩 · 中性 50–950 ——
+     暖纸 → 墨，色相全部贴在 40°：纸的、账本的、印刷品的。不用纯白（那是仪表盘）和
+     纯黑（那是屏幕，不是纸）。 */
+  --color-paper-50: #fbf8f1;
+  --color-paper-100: #f5efe1;
+  --color-paper-200: #ece3cd;
+  --color-paper-300: #dccfae;
+  --color-paper-400: #c2b18c;
+  --color-paper-500: #a3906c;
+  --color-paper-600: #7f6f52;
+  --color-paper-700: #5e5140;
+  --color-paper-800: #40372c;
+  --color-paper-900: #2a241d;
+  --color-paper-950: #17130e;
+
+  /* —— 主导 + 锐利点缀 ——
+     主导：墨。点缀：朱砂 —— 一枚印章只有一种红，账本上的「成立 / 先败」都由它盖；
+     满页只有纸色，所以这一点红才锐。每个值都核过对比度（见 A11Y.md）。 */
+  --color-ink: #1c1a16;        /* 16.4:1 on paper-50 */
+  --color-ink-soft: #2e2a22;
+  --color-mute: #5d574b;       /* 6.8:1 on paper-50 */
+  --color-faint: #8a8272;      /* 只走装饰线，不承载文字 */
+  --color-accent: #b23a24;     /* 5.6:1 —— 能当小字用的红 */
+  --color-accent-deep: #8d2a18;/* 8.0:1 —— hover / active */
+  --color-accent-tint: #f3d9d2;
+
+  /* 语义色：成立 = 铜绿；提醒 = 赭石；危险 = 朱砂。都在纸底 ≥4.5:1。 */
+  --color-success: #2c6b4c;    /* 6.0:1 */
+  --color-success-tint: #dcefe2;
+  --color-warning: #7d5800;    /* 6.1:1 on paper-50；5.2:1 on warning-tint */
+  --color-warning-tint: #f4e6c0;
+  --color-danger: #b23a24;
+  --color-danger-tint: #f3d9d2;
+
+  /* —— 字体 ——
+     display：Fraunces（拉丁，自托管 1 个变量文件，400–700）+ 宋体（中日韩）——活字账本的标题；
+     text：系统 UI 字体（Windows 雅黑 / macOS 苹方），不与标题抢；
+     mono：等宽 —— 证据行与数字逐位对齐。 */
+  --font-display: "Fraunces", "Songti SC", "SimSun", "Noto Serif CJK SC", Georgia, serif;
+  --font-text: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+
+  /* —— 字号阶梯（clamp：320 → 1440）· 行高 / 字重 / 字距随级 ——
+     400 对 650：字重对比必须一眼看出层级（反 AI 审计：400 vs 700+）。 */
+  --text-display: clamp(4rem, 13vw, 9.5rem);
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 650;
+
+  --text-mega: clamp(3rem, 7vw, 5.5rem);
+  --text-mega--line-height: 1;
+  --text-mega--letter-spacing: -0.02em;
+  --text-mega--font-weight: 600;
+
+  --text-title: clamp(1.75rem, 3.4vw, 2.75rem);
+  --text-title--line-height: 1.12;
+  --text-title--letter-spacing: -0.01em;
+  --text-title--font-weight: 600;
+
+  --text-sub: clamp(1.1rem, 1.6vw, 1.35rem);
+  --text-sub--line-height: 1.45;
+  --text-sub--font-weight: 500;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.62;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+
+  --text-tiny: 0.75rem;
+  --text-tiny--line-height: 1.4;
+  --text-tiny--letter-spacing: 0.08em;
+  --text-tiny--font-weight: 600;
+
+  /* —— 圆角 / 阴影 —— 直角是账本的；阴影只有「纸被抬起来」的一种。 */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --shadow-1: 0 1px 0 rgba(28, 26, 22, 0.05), 0 10px 28px -12px rgba(28, 26, 22, 0.18);
+  --shadow-2: 0 2px 0 rgba(28, 26, 22, 0.06), 0 24px 64px -24px rgba(28, 26, 22, 0.38);
+
+  /* —— 动效缓动 ——
+     --ease-out 快起慢落（「落下」的手感）；
+     --ease-stamp 带一次 6% 回弹（盖章的惯用手感）——只用于那一枚章。 */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-stamp: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* —— 断点（五档，mobile-first）—— */
+  --breakpoint-sm: 40rem;   /* 640 */
+  --breakpoint-md: 48rem;   /* 768 */
+  --breakpoint-lg: 64rem;   /* 1024 */
+  --breakpoint-xl: 80rem;   /* 1280 */
+  --breakpoint-2xl: 96rem;  /* 1536 */
+}
+
+/* —— 非工具类令牌（不进 Tailwind 命名空间的部分）—— */
+:root {
+  /* 时长：微交互 140ms，入场 480ms，页面级 720ms；入场错开步长 70ms（规范 60–120）。 */
+  --dur-1: 140ms;
+  --dur-2: 480ms;
+  --dur-3: 720ms;
+  --stagger: 70ms;
+
+  /* 层次 */
+  --z-sticky: 30;
+  --z-overlay: 50;
+  --z-dialog: 60;
+
+  /* 版心 / 出血：证据带向两侧各出血 6% → 112% 宽（破容器元素）。 */
+  --wrap: 1120px;
+  --gutter: 24px;
+  --bleed: 6%;
+
+  /* 间距比例尺在此备案：4 8 12 16 24 32 48 64 96 128（Tailwind 的 1/2/3/4/6/8/12/16/24/32 一一对应） */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+  --space-24: 96px; --space-32: 128px;
+}

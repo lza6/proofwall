@@ -1,0 +1,8 @@
+== build assets ==
+index-BGSsYe3P.js  raw 291.1 KB · gzip 91.7 KB
+index-Dt4GpC5M.css  raw 28.6 KB · gzip 7.2 KB
+fraunces-latin-var-CKNOLCeG.woff2  raw 65.8 KB · gzip 65.8 KB
+JS gzip total: 91.7 KB   (budget < 170 KB)
+CSS gzip total: 7.2 KB
+== runtime (localhost, chromium headless, 无节流) ==
+LCP 392 ms · CLS 0.0000 · TTFB 8 ms · DCL 157 ms · load 157 ms · requests 5

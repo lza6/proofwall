@@ -1,0 +1,121 @@
+{
+  "at": "2026-12-30T09:49:11.282Z",
+  "base": "http://localhost:4173/",
+  "api": "Event Timing (durationThreshold 16, interactionId>0)",
+  "interactionsReported": 22,
+  "events": [
+    {
+      "name": "pointerdown",
+      "duration": 48,
+      "interactionId": 9564
+    },
+    {
+      "name": "pointerup",
+      "duration": 48,
+      "interactionId": 9564
+    },
+    {
+      "name": "click",
+      "duration": 48,
+      "interactionId": 9564
+    },
+    {
+      "name": "keydown",
+      "duration": 40,
+      "interactionId": 9571
+    },
+    {
+      "name": "keypress",
+      "duration": 40,
+      "interactionId": 9571
+    },
+    {
+      "name": "keyup",
+      "duration": 32,
+      "interactionId": 9571
+    },
+    {
+      "name": "keydown",
+      "duration": 32,
+      "interactionId": 9578
+    },
+    {
+      "name": "keypress",
+      "duration": 32,
+      "interactionId": 9578
+    },
+    {
+      "name": "keyup",
+      "duration": 40,
+      "interactionId": 9578
+    },
+    {
+      "name": "keydown",
+      "duration": 40,
+      "interactionId": 9585
+    },
+    {
+      "name": "keypress",
+      "duration": 40,
+      "interactionId": 9585
+    },
+    {
+      "name": "pointerdown",
+      "duration": 32,
+      "interactionId": 9592
+    },
+    {
+      "name": "pointerup",
+      "duration": 32,
+      "interactionId": 9592
+    },
+    {
+      "name": "click",
+      "duration": 32,
+      "interactionId": 9592
+    },
+    {
+      "name": "pointerdown",
+      "duration": 40,
+      "interactionId": 9599
+    },
+    {
+      "name": "pointerup",
+      "duration": 40,
+      "interactionId": 9599
+    },
+    {
+      "name": "click",
+      "duration": 40,
+      "interactionId": 9599
+    },
+    {
+      "name": "pointerdown",
+      "duration": 72,
+      "interactionId": 9606
+    },
+    {
+      "name": "pointerup",
+      "duration": 72,
+      "interactionId": 9606
+    },
+    {
+      "name": "click",
+      "duration": 72,
+      "interactionId": 9606
+    },
+    {
+      "name": "keydown",
+      "duration": 48,
+      "interactionId": 9613
+    },
+    {
+      "name": "keyup",
+      "duration": 40,
+      "interactionId": 9613
+    }
+  ],
+  "maxInteractionDurationMs": 72,
+  "note": "INP 近似 = 最长交互时长（实际 INP 取高百分位交互）",
+  "err": null
+}
