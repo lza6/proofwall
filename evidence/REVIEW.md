@@ -59,6 +59,9 @@ README / policy / A11Y / CHANGELOG 仍写「40 项 / 40/40」；policy/CHANGELOG
 - 9 处字符串：40 项→43 项、40/40→43/43、0.27–0.38→0.27–0.39、A11Y 数据断言 6→7。
 - 生成 `REPORT.md`；写回本文件 R3 节。
 
-## Round 4 — 待复验
+## Round 4 — Approve
 
-（由同一 reviewer 子代理确认 R3 的 4 条文档修复合闭合；无代码变更。）
+审 R3 修复后（**无代码变更**）。R3 的 4 条文档项全部核实关闭（README / policy / A11Y / CHANGELOG → 43/43、43 项、LCP 0.27–0.39；`REPORT.md` 存在；`evidence/REVIEW.md` R3 已回填）；核对到新增证据 `evidence/online-ui/verify-ui.json`（total 43 / failed 0 / url 为 Pages 地址）与 `evidence/online.txt` 11/11。**无 Critical Issues、无 Required Changes**。
+3 条 Suggestions（文档状态对齐）：REPORT.md T8 行与 workflow_status 对齐（已改）、REVIEW R4 回填（本节）、workflow_status A-07 回填（已改）。
+
+**Verdict：Approve** —— 4 轮：R1 Request Changes → R2 Request Changes → R3 Request Changes（无 Critical，仅文档）→ R4 Approve。

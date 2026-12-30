@@ -19,7 +19,7 @@
 | ID | 子任务 | 角色 | 依赖 | 状态 |
 |---|---|---|---|---|
 | T0 | 事实基线 + 技能检查 | 主控 | — | 完成 |
-| T1 | 独立审查（只读 reviewer，3 轮） | reviewer 子代理 | T0 | 完成（R1 RC → R2 RC → R3 无 Critical → 修 → R4 Approve） |
+| T1 | 独立审查（只读 reviewer，4 轮：R1–R3 RC + R4 文档确认 Approve） | reviewer 子代理 | T0 | 完成（R1 RC → R2 RC → R3 无 Critical → R4 Approve） |
 | T2 | 审查发现修复 + 复验 | 主控/worker | T1 | 完成 |
 | T3 | 压测（本地 preview 20 并发 × 5s，3 轮） | worker | T0 | 完成 |
 | T4 | INP 实测（Event Timing） | worker | T0 | 完成 |
@@ -106,7 +106,7 @@
 | R1 | Request Changes | 3 Critical（score 正则 / 重试不 respawn / measure-inp 语法）+ 7 Required | 全修，verify-ui 24→40 |
 | R2 | Request Changes | 无 Critical；workflow_status 陈旧 + planted 悬空（+4 建议） | 全修，verify-ui 40→43 |
 | R3 | Request Changes（仅文档） | 无 Critical；4 文档 40→43 / LCP / REPORT.md 未生成 | 全修 + 生成 REPORT.md |
-| R4 | Approve | 无新问题 | 记录于 `evidence/REVIEW.md` |
+| R4 | Approve | 无 Critical / Required；3 条文档对齐建议（REPORT T8 状态、REVIEW R4 回填、workflow_status A-07 回填）→ 已照办 | 记录于 `evidence/REVIEW.md` |
 
 ## 9. 部署与回滚
 
